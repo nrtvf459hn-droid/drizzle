@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>碳水那些事儿——中国非遗面食的时空穿越之旅</title>
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="assets/china-map.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>if(typeof echarts==='undefined'){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');}</script>
+<style>
+:root{--bg:#fff7ec;--ink:#4a2c17;--accent:#e2703a;--accent2:#c44536;--gold:#f2b441;--card:#fffdf7;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Noto Serif SC",serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.hua{font-family:"Ma Shan Zheng","Zhi Mang Xing","Noto Serif SC",cursive}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:center;gap:6px;padding:10px;flex-wrap:wrap;background:rgba(255,247,236,.9);backdrop-filter:blur(10px);border-bottom:2px dashed #e8c89a}
+nav a{font-family:"Ma Shan Zheng",cursive;font-size:17px;color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;transition:.3s}
+nav a:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+nav a.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 16px rgba(196,69,54,.35);transform:translateY(-1px)}
+:root{--nav-h:56px}
+#sec-foods,#sec-history,#sec-protect{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.news-bar{position:fixed;top:var(--nav-h);left:0;right:0;z-index:190;background:linear-gradient(90deg,#c44536,#e2703a);color:#fff;overflow:hidden;white-space:nowrap;box-shadow:0 4px 14px rgba(196,69,54,.35)}
+.news-track{display:inline-block;padding:8px 0;animation:ticker 26s linear infinite;font-size:14.5px}
+@keyframes ticker{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.news-track b{color:#ffe9a8}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 120%,#ffd9a0,var(--bg) 60%);perspective:1000px;overflow:hidden;padding:130px 20px 60px;position:relative}
+.steam{position:absolute;font-size:60px;opacity:.35;filter:blur(2px);animation:rise 6s infinite ease-in}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.4}100%{transform:translateY(-60vh) scale(1.8);opacity:0}}
+@keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
+#hero h1{font-size:clamp(38px,7vw,84px);line-height:1.25;background:linear-gradient(180deg,#8a4b1f,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleIn 1.4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes titleIn{from{opacity:0;transform:translateY(60px) scale(.85)}to{opacity:1;transform:none}}
+#hero .sub{margin-top:20px;font-size:clamp(16px,2.2vw,22px);color:#8a6a4a;letter-spacing:2px;animation:titleIn 1.4s .3s both}
+.hero-news{margin-top:30px;max-width:860px;background:linear-gradient(135deg,#fff8ec,#ffefd2);border:2.5px solid var(--gold);border-radius:22px;padding:20px 30px;box-shadow:0 14px 34px rgba(180,120,60,.2);animation:titleIn 1.4s .45s both;text-align:left}
+.hero-news .kicker{display:inline-block;background:var(--accent2);color:#fff;font-size:13px;padding:3px 14px;border-radius:99px;font-family:"Ma Shan Zheng",cursive;letter-spacing:2px}
+.hero-news h3{font-size:clamp(20px,2.6vw,27px);color:var(--accent2);margin:10px 0 8px}
+.hero-news p{font-size:14.5px;color:#7a5a3a;line-height:1.9}.hero-news p b{color:var(--accent2)}
+.hero-stats{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap;justify-content:center;animation:titleIn 1.4s .6s both}
+.stat-chip{background:var(--card);border:2px solid #f0d9b5;border-radius:18px;padding:14px 24px;box-shadow:0 10px 24px rgba(180,120,60,.14),inset 0 -6px 0 #f7e6c8;transition:.35s;cursor:default}
+.stat-chip:hover{transform:translateY(-8px) rotate(-2deg)}
+.stat-chip b{display:block;font-size:30px;font-family:"Ma Shan Zheng",cursive;color:var(--accent2)}
+.stat-chip span{font-size:13px;color:#9a7a58}
+.float-food{position:absolute;font-size:54px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.18));animation:floaty 5s ease-in-out infinite;cursor:pointer;transition:.3s;z-index:5}
+.float-food:hover{transform:scale(1.35) rotateY(25deg)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateZ(-6deg)}50%{transform:translateY(-22px) rotateZ(6deg)}}
+.scroll-hint{margin-top:44px;font-size:15px;color:#b08a5a;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(8px);opacity:1}}
+section{padding:90px 6vw;max-width:1280px;margin:0 auto}
+.sec-title{font-size:clamp(30px,4.5vw,50px);text-align:center;color:var(--accent2);margin-bottom:10px}
+.sec-sub{text-align:center;color:#9a7a58;font-size:16.5px;margin-bottom:46px;line-height:1.8}
+.divider{width:120px;height:6px;margin:14px auto 0;border-radius:99px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px)}
+#map-wrap{display:grid;grid-template-columns:1.25fr .95fr;gap:36px;align-items:start}
+@media(max-width:940px){#map-wrap{grid-template-columns:1fr}}
+.map-card,.food-panel,.pie-card{background:var(--card);border:3px solid #f0d9b5;border-radius:26px;box-shadow:0 24px 50px rgba(180,120,60,.16)}
+.map-card{padding:16px;transform-style:preserve-3d;transition:transform .25s}
+#chinaMap{width:100%;height:auto;display:block;min-height:420px}
+#chinaMap path.prov{stroke:#fff;stroke-width:1;cursor:pointer;transition:fill .3s}
+#chinaMap path.prov.hl{fill:var(--accent)!important;filter:drop-shadow(0 4px 6px rgba(226,112,58,.5))}
+#chinaMap text.pl{font-family:"Ma Shan Zheng",cursive;font-size:15px;fill:#7a5230;text-anchor:middle;pointer-events:none}
+#chinaMap text.pl-ctx{font-family:"Ma Shan Zheng",cursive;font-size:12.5px;fill:#a0815c;text-anchor:middle;pointer-events:none;letter-spacing:1px}
+#chinaMap path.prov-ctx{stroke:#fff;stroke-width:1;cursor:default}
+#chinaMap .inset-box{fill:rgba(255,253,247,.94);stroke:#d8bd8c;stroke-width:1.4}
+#chinaMap .inset-isle{fill:#f3ead9;stroke:#fff;stroke-width:.6}
+#chinaMap .inset-dash{fill:none;stroke:#b07a45;stroke-width:1.15;stroke-dasharray:4.5 3.5;stroke-linecap:round}
+#chinaMap .inset-title{font-family:"Ma Shan Zheng",cursive;font-size:12.5px;fill:#8a6a4a;text-anchor:start;letter-spacing:1px}
+.map-note{font-size:12px;color:#b08a5a;text-align:center;margin-top:8px}
+#mapLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#b08a5a;background:rgba(255,253,247,.7);border-radius:26px;z-index:5}
+.food-panel{padding:26px;min-height:430px;position:sticky;top:110px;transform-style:preserve-3d;transition:transform .3s}
+.food-item{display:flex;gap:14px;padding:12px;border-radius:16px;margin-bottom:12px;background:#fff8ec;border:2px dashed #ecd3a8;align-items:center;transition:.3s;cursor:pointer}
+.food-item:hover{transform:translateX(8px) scale(1.02);border-style:solid;background:#fff1da;box-shadow:0 10px 20px rgba(180,120,60,.15)}
+.food-item img{width:86px;height:64px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.18);flex-shrink:0;transition:.4s}
+.food-item:hover img{transform:rotateY(360deg) scale(1.12)}
+.food-item h4{font-size:18px;color:var(--accent2)}
+.food-item .tag{display:inline-block;font-size:12px;background:var(--gold);color:#5a3a10;padding:2px 10px;border-radius:99px;margin:3px 0}
+.food-item p{font-size:13px;color:#8a6a4a;line-height:1.6}
+.pies-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px;margin-top:40px}
+.pie-card{padding:26px 20px;text-align:center;transition:.4s;transform-style:preserve-3d}
+.pie-card:hover{transform:translateY(-10px) rotateX(6deg)}
+.pie-card h3{font-size:22px;color:var(--accent2);margin-bottom:4px}
+.pie-seg{cursor:pointer;transition:transform .22s ease}
+.pie-seg .seg-tint{transition:fill-opacity .22s ease}
+.pie-seg.on .seg-tint{fill-opacity:.32}
+.era-tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.era-btn{font-family:"Ma Shan Zheng",cursive;font-size:19px;cursor:pointer;padding:10px 26px;border-radius:999px;border:2.5px solid var(--accent);background:#fff;color:var(--accent);transition:.3s}
+.era-btn:hover{transform:translateY(-4px)}
+.era-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 22px rgba(196,69,54,.35)}
+#tlWrap{transition:opacity .35s,transform .35s,filter .35s}
+#tlWrap.fading{opacity:0;transform:translateX(50px);filter:blur(6px)}
+.era-rail{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:28px 0 10px}
+.rail-viewport{position:relative;height:268px;overflow:hidden;border-radius:28px;background:linear-gradient(180deg,rgba(255,248,236,.72),rgba(255,241,218,.42));border:2px solid #f0d9b5;box-shadow:inset 0 0 42px rgba(242,180,65,.12),0 18px 40px rgba(180,120,60,.12)}
+.rail-arc{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.arc-base{fill:none;stroke:#f2b441;stroke-width:4;stroke-dasharray:14 12;stroke-linecap:round;opacity:.65}
+.arc-progress{fill:none;stroke:var(--accent2);stroke-width:4;stroke-linecap:round;opacity:.85;transition:all .72s cubic-bezier(.22,.9,.28,1)}
+.rail-node{position:absolute;z-index:3;transform:translate(-50%,-50%);width:160px;height:160px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 14px;cursor:pointer;background:#fffdf7;border:2.5px solid #f0d9b5;box-shadow:0 10px 24px rgba(180,120,60,.18);transition:left .72s cubic-bezier(.22,.9,.28,1),top .72s cubic-bezier(.22,.9,.28,1),opacity .45s,filter .45s,border-color .45s,box-shadow .45s}
+.rail-node .node-year{display:block;font-family:"Ma Shan Zheng",cursive;font-size:17px;color:#a87950;line-height:1.25}
+.rail-node .node-title{display:block;margin-top:4px;font-family:"Noto Serif SC",serif;font-size:14px;font-weight:700;color:#8a6a4a;line-height:1.3}
+.rail-node.dim{opacity:.32;filter:blur(1.1px) saturate(.7);background:#fdf1e3}
+.rail-node.off{opacity:0;filter:blur(3px);pointer-events:none}
+.rail-node.active{z-index:6;border-color:var(--accent2);background:#fff6ea;box-shadow:0 0 0 8px rgba(196,69,54,.1),0 14px 28px rgba(196,69,54,.3)}
+.rail-node.active .node-year{font-size:19px;color:var(--accent2)}
+.rail-node.active .node-title{font-size:16px;color:var(--ink)}
+.rail-caption{position:absolute;left:50%;bottom:22px;width:min(760px,82%);transform:translateX(-50%);text-align:center;pointer-events:none;z-index:3}
+.rail-caption p{font-size:15px;line-height:1.85;color:#8a6a4a;margin:0}
+.rail-caption .cap-inner{transition:opacity .34s ease,transform .34s ease}
+.rail-caption .cap-inner.leaving{opacity:0;transform:translateY(-18px)}
+.rail-caption .cap-inner.entering{opacity:0;transform:translateY(18px)}
+.rail-caption .cap-inner.show{opacity:1;transform:translateY(0)}
+.rail-arrow{position:absolute;top:46%;z-index:8;width:42px;height:42px;border-radius:50%;border:2px solid #e8c89a;background:#fffdf7;color:var(--accent2);font-size:22px;line-height:1;box-shadow:0 8px 18px rgba(180,120,60,.18);cursor:pointer;transition:.3s}
+.rail-arrow:hover:not(:disabled){transform:translateY(-50%) scale(1.06);border-color:var(--accent);background:#fff3df}
+.rail-arrow:disabled{opacity:.28;cursor:default}
+.rail-prev{left:18px;transform:translateY(-50%)}
+.rail-next{right:18px;transform:translateY(-50%)}
+.rail-prev:hover:not(:disabled),.rail-next:hover:not(:disabled){transform:translateY(calc(-50% - 3px)) scale(1.06)}
+.rail-count{position:absolute;right:24px;top:18px;font-size:13px;color:#a87950;letter-spacing:1px;z-index:3}
+@media(max-width:760px){
+  .rail-viewport{height:290px}
+  .rail-node{width:108px;height:108px;padding:10px 12px}
+  .rail-node .node-year{font-size:15px}
+  .rail-node .node-title{font-size:12px;margin-top:2px}
+  .rail-node.active .node-year{font-size:17px}
+  .rail-node.active .node-title{font-size:13px}
+  .rail-caption{bottom:18px;width:84%}
+  .rail-caption p{font-size:13.5px;line-height:1.7}
+  .rail-arrow{width:36px;height:36px;font-size:18px}
+  .rail-prev{left:8px}.rail-next{right:8px}
+}
+.flow-box{margin-top:46px;background:linear-gradient(135deg,#fff8ec,#fff1da);border:2.5px dashed var(--gold);border-radius:24px;padding:28px}
+.flow-box h3{font-size:24px;color:var(--accent2);text-align:center;margin-bottom:18px}
+.flow-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.flow-chip{background:#fff;border:2px solid #ecd3a8;border-radius:14px;padding:8px 14px;font-size:13.5px;color:#7a5230;transition:.3s}
+.flow-chip:hover{border-color:var(--accent);transform:translateY(-4px) scale(1.04);box-shadow:0 8px 16px rgba(226,112,58,.2)}
+.flow-chip b{color:var(--accent2);font-family:"Ma Shan Zheng",cursive;font-size:15px}
+.flow-chip .arrow{color:var(--accent);font-weight:bold;padding:0 4px}
+.flow-note{max-width:860px;margin:0 auto 14px;text-align:center;font-size:13px;line-height:1.8;color:#9a7652}
+.radius-filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 13px}
+.radius-filter{border:1.5px solid #e8c89a;background:#fff;color:#8a6a4a;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:.25s;font-family:inherit}
+.radius-filter:hover{border-color:var(--accent);color:var(--accent2);background:#fff3df}
+.radius-filter.active{background:var(--accent2);border-color:var(--accent2);color:#fff;box-shadow:0 6px 14px rgba(196,69,54,.22)}
+.radius-legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:12.5px;color:#8a6a4a}
+.radius-legend span{display:inline-flex;align-items:center}
+.radius-legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(74,44,23,.12)}
+.radius-legend .t0{background:#e2703a}.radius-legend .t1{background:#f2b441}.radius-legend .t2{background:#c44536}.radius-legend .t3{background:#2f7d78}
+.radius-wrap{position:relative}
+#radiusChart{width:100%;height:820px}
+.radius-detail{margin:18px auto 0;max-width:960px;min-height:118px;background:#fffdf7;border:2px solid #f0d9b5;border-radius:18px;padding:18px 22px;box-shadow:0 10px 24px rgba(180,120,60,.12)}
+.radius-detail .sd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.radius-detail .sd-title{font-family:"Ma Shan Zheng",cursive;font-size:21px;color:var(--accent2)}
+.radius-detail .sd-reset{border:1.5px solid #e8c89a;background:#fff;color:#a87950;border-radius:999px;padding:5px 16px;font-size:13px;cursor:pointer;transition:.25s}
+.radius-detail .sd-reset:hover{border-color:var(--accent);color:var(--accent2);background:#fff3df}
+.radius-detail .sd-empty{font-size:14px;line-height:1.9;color:#8a6a4a}
+.rd-route{font-size:13.5px;line-height:1.8;color:#7a5230;background:#fff8ec;border-left:4px solid var(--gold);border-radius:10px;padding:10px 13px;margin:8px 0 12px}
+.sd-food{display:block;width:100%;text-align:left;background:#fff8ec;border:1.5px solid #ecd3a8;border-radius:12px;padding:10px 14px;margin-top:8px;cursor:pointer;transition:.25s;font-family:inherit}
+.sd-food:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:0 6px 14px rgba(226,112,58,.16)}
+.sd-food b{color:var(--accent2);font-family:"Ma Shan Zheng",cursive;font-size:16px;margin-right:8px}
+.sd-food span{font-size:13px;color:#7a5230;line-height:1.7}
+.tier-badge{display:inline-block;border-radius:999px;padding:2px 9px;margin:0 6px;font-size:11.5px;font-weight:700;color:#fff;vertical-align:1px}
+.tier-badge.t0{background:#e2703a}.tier-badge.t1{background:#d99a3a}.tier-badge.t2{background:#c44536}.tier-badge.t3{background:#2f7d78}
+.sd-food .sd-go{float:right;font-size:12px;color:var(--accent);margin-top:3px}
+.route-full{margin-top:18px}
+.route-full summary{cursor:pointer;text-align:center;font-size:14px;color:var(--accent2);font-family:"Ma Shan Zheng",cursive;letter-spacing:1px}
+.route-full .flow-chips{margin-top:14px}
+@media(max-width:760px){
+  #radiusChart{height:1120px}
+  .radius-detail{padding:15px 16px}
+  .radius-detail .sd-title{font-size:18px}
+  .sd-food span{font-size:12.5px}
+  .radius-filter{padding:6px 11px;font-size:12px}
+}
+/* ===== 传承者语句 · 五行错落下滑 + 粒子消散 ===== */
+#quoteJourney{position:relative;height:690vh;max-width:1280px;margin:0 auto}
+.qj-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;padding:48px 6vw 54px}
+.qj-lines{position:relative;width:100%;max-width:1120px;height:100%}
+.qj-line{position:absolute;left:0;right:0;opacity:0;transform:translateY(-30px) scale(.986);filter:blur(10px);transition:opacity 1.05s ease,transform 1.5s cubic-bezier(.2,.85,.3,1),filter 1.05s ease;pointer-events:none;z-index:1;will-change:opacity,transform,filter}
+.qj-line.active{opacity:1;transform:translateY(0) scale(1);filter:blur(0);pointer-events:auto;z-index:2}
+.qj-line.past{opacity:0;transform:translateY(38px) scale(.98);filter:blur(16px);transition:opacity .8s ease,transform 1.2s ease,filter .8s ease;z-index:1}
+.qj-line.future{opacity:0;transform:translateY(-30px) scale(.986);filter:blur(10px)}
+#qjDust{position:absolute;inset:-40px -10%;pointer-events:none;z-index:4;overflow:visible}
+.qj-p{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,252,244,1),rgba(233,152,62,.95) 38%,rgba(226,112,58,0) 72%);opacity:0;animation:qjP var(--pl,1.5s) cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes qjP{0%{opacity:0;transform:translate(0,0) scale(.45)}14%{opacity:.95;transform:translate(calc(var(--dx)*.18),calc(var(--dy)*.18)) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
+.qj-viewport{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.qj-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:qjScroll var(--dur,42s) linear infinite}
+.qj-line.dir-rev .qj-track{animation-direction:reverse}
+@keyframes qjScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.qj-group{display:inline-flex;align-items:center;flex-shrink:0}
+.qj-q{font-size:clamp(16.5px,2vw,22.5px);line-height:1.95;color:var(--ink);padding:0 30px;display:inline-flex;align-items:baseline;gap:10px;letter-spacing:.5px}
+.qj-q cite{font-style:normal;font-size:.66em;color:#b07a45;white-space:nowrap;letter-spacing:0}
+.qj-sep{color:var(--gold);font-size:20px;padding:0 6px;flex-shrink:0}
+.qj-dots{position:absolute;bottom:5.5vh;left:50%;transform:translateX(-50%);display:flex;gap:11px;z-index:3}
+.qj-dots i{width:9px;height:9px;border-radius:50%;background:#e6cfa8;transition:.4s}
+.qj-dots i.on{background:var(--accent2);transform:scale(1.4);box-shadow:0 0 10px rgba(196,69,54,.5)}
+.qj-scrolltip{position:absolute;bottom:5.5vh;right:6vw;font-size:13.5px;color:#b08a5a;letter-spacing:2px;animation:hint 1.8s ease-in-out infinite;z-index:3;transition:opacity .5s ease}
+.qj-sticky.choice-on .qj-scrolltip{opacity:0;animation:none}
+.qj-choice{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;opacity:0;pointer-events:none;transition:opacity 1.5s ease;z-index:6}
+.qj-choice.show{opacity:1;pointer-events:auto}
+.qc-q{font-family:"Ma Shan Zheng",cursive;font-size:clamp(23px,3.3vw,37px);color:var(--accent2);line-height:1.75;max-width:900px;margin-bottom:48px;text-shadow:0 2px 12px rgba(255,240,214,.8)}
+.qc-mask{position:relative;width:min(880px,94vw);min-height:150px;display:flex;align-items:center;justify-content:center}
+.qc-veil{position:absolute;inset:-20px;border-radius:30px;background:linear-gradient(135deg,rgba(255,248,236,.94),rgba(255,235,202,.94));backdrop-filter:blur(9px);border:2px dashed #e8c89a;box-shadow:0 18px 40px rgba(180,120,60,.18);transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.22,.8,.3,1);z-index:2}
+.qj-choice.show .qc-veil{opacity:0;transform:translateY(-28px) scale(.97);pointer-events:none}
+.qc-btns{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.qc-btn{font-family:"Ma Shan Zheng",cursive;font-size:clamp(17px,2.1vw,23px);color:var(--ink);background:linear-gradient(135deg,#fff8ec,#ffe9c8);border:2.5px solid var(--gold);border-radius:999px;padding:16px 50px 16px 34px;position:relative;cursor:pointer;box-shadow:0 10px 24px rgba(180,120,60,.18);opacity:0;transform:translateY(28px) scale(.95);transition:opacity .85s ease,transform .85s cubic-bezier(.2,1.3,.4,1),background .3s,color .3s,box-shadow .3s,border-color .3s}
+.qj-choice.show .qc-btn{opacity:1;transform:none}
+.qj-choice.show .qc-btn:nth-child(1){transition-delay:.55s}
+.qj-choice.show .qc-btn:nth-child(2){transition-delay:.8s}
+.qj-choice.show .qc-btn:nth-child(3){transition-delay:1.05s}
+.qc-btn:hover{transform:translateY(-3px)}
+.qc-btn.sel{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:var(--accent2);box-shadow:0 14px 32px rgba(196,69,54,.42);transform:translateY(-2px)}
+.qc-btn.sel::after{content:"✓";font-family:"Noto Serif SC",serif;position:absolute;right:20px;top:50%;transform:translateY(-50%)}
+.qc-tip{margin-top:34px;font-size:15.5px;color:#a07a52;min-height:24px;opacity:0;transition:opacity .7s ease;letter-spacing:1px}
+.qj-choice.show .qc-tip{opacity:1;transition-delay:.25s}
+.qc-tip.done{color:var(--accent2);font-weight:700;font-size:16.5px}
+#bubbleGate{opacity:0;transform:translateY(48px);pointer-events:none;transition:opacity 1.6s ease,transform 1.6s ease;scroll-margin-top:96px}
+#bubbleGate.revealed{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:640px){
+  #quoteJourney{height:620vh}
+  .qj-sticky{padding:36px 4vw 40px}
+  .qj-q{font-size:15px;padding:0 18px}
+  .qc-btns{gap:14px}
+  .qc-btn{padding:13px 40px 13px 22px}
+  .qj-scrolltip{display:none}
+}
+#bubbleStage{position:relative;height:640px;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#ffe8c4,#fff7ec 70%);border:3px solid #f0d9b5;box-shadow:inset 0 0 60px rgba(242,180,65,.15)}
+.bubble{position:absolute;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;animation:bubDrift var(--fd,8s) ease-in-out infinite}
+@keyframes bubDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--dy,-14px) * -1))}}
+.bub{position:relative;width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.34),rgba(255,220,155,.28) 56%,rgba(242,180,65,.22));border:2px solid rgba(232,176,75,.4);box-shadow:0 8px 18px rgba(180,120,60,.08),inset 0 -6px 12px rgba(196,69,54,.05);transform:translate3d(var(--ax,0px),var(--ay,0px),0);transition:transform .6s cubic-bezier(.2,.9,.3,1.2),background .45s ease,box-shadow .45s ease,border-color .45s ease}
+.bubble:hover{z-index:9}
+.bubble:hover .bub{transform:translate3d(var(--ax,0px),var(--ay,0px),0);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.62),rgba(255,220,155,.46) 56%,rgba(242,180,65,.38));border-color:rgba(232,148,58,.72);box-shadow:0 14px 32px rgba(196,69,54,.26),inset 0 -6px 14px rgba(196,69,54,.09)}
+.bub img{width:58%;height:44%;object-fit:cover;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.22);pointer-events:none}
+.bub span{font-size:12px;font-weight:700;color:#7a3a10;margin-top:4px;pointer-events:none;text-align:center;line-height:1.2;padding:0 6px}
+.bubble.seen .bub::after{content:"✓";position:absolute;top:-4px;right:-2px;background:#7a9e43;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+#bubbleStage.gather .bubble{animation:none;transform:translate(var(--gx),var(--gy)) translateY(-16px) scale(.92)!important;opacity:0;transition:transform .8s ease,opacity .8s ease}
+#gatherBtn{display:block;margin:26px auto 0;font-family:"Ma Shan Zheng",cursive;font-size:22px;cursor:pointer;padding:15px 48px;border:none;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 28px rgba(196,69,54,.45);transition:.3s}
+#gatherBtn:hover{transform:translateY(-4px) scale(1.05)}
+#finale{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 36px;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:5}
+#finale.on{opacity:1}
+#finale h3{font-size:clamp(26px,4vw,42px);color:var(--accent2);line-height:1.6}
+#finale p{margin-top:18px;font-size:17px;color:#8a6a4a;line-height:2;max-width:760px;margin-left:auto;margin-right:auto}
+#modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(74,44,23,.55);backdrop-filter:blur(6px)}
+#modal.open{display:flex}
+.modal-card{width:min(560px,92vw);max-height:90vh;overflow-y:auto;background:var(--card);border-radius:26px;border:3px solid var(--gold);padding:30px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:popIn .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popIn{from{transform:scale(.7) rotateY(30deg);opacity:0}to{transform:none;opacity:1}}
+.modal-card img{width:100%;height:240px;object-fit:cover;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.modal-card h3{font-size:26px;color:var(--accent2);margin:14px 0 4px}
+.modal-card .tag{display:inline-block;font-size:12px;background:var(--gold);color:#5a3a10;padding:2px 12px;border-radius:99px;margin-bottom:10px}
+.modal-card p{font-size:14.5px;color:#7a5a3a;line-height:1.9}
+.modal-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:none;background:var(--accent2);color:#fff;font-size:18px;cursor:pointer}
+footer{text-align:center;padding:40px 20px;color:#b08a5a;font-size:13px;border-top:2px dashed #e8c89a;line-height:2}
+.reveal{opacity:0;transform:translateY(50px);transition:.9s}
+.reveal.in{opacity:1;transform:none}
+/* 逐行遮罩揭示：内容块随滚动露出时，从遮罩下升起并淡入 */
+.rv{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(34px);
+  transition:opacity .85s cubic-bezier(.22,.61,.36,1),clip-path .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1);
+  transition-delay:var(--d,0s);will-change:opacity,transform,clip-path}
+.rv.in{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;clip-path:none!important;transform:none!important;transition:none!important}}
+#bgmBtn{position:fixed;right:22px;bottom:22px;z-index:50;width:46px;height:46px;border-radius:50%;border:2px solid #e8b04b;background:#fffdf7;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(180,120,60,.3);transition:.3s}
+#bgmBtn.muted{opacity:.55}
+
+/* ===== 开头三段式 · 叠层门控转场 ===== */
+body.locked{overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 20px 60px;transition:opacity .8s,transform .8s,filter .8s}
+#stage-news{z-index:30}
+#stage-carousel{z-index:20}
+#hero{z-index:10}
+.stage.hidden{display:none}
+.stage.static{position:relative;min-height:100vh}
+.stage-inner{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity .8s,transform .8s,filter .8s}
+.stage.enter .stage-inner{opacity:1;transform:none;filter:blur(0)}
+.stage.exit{opacity:0;transform:scale(1.12) translateY(-36px);filter:blur(14px);pointer-events:none;z-index:5}
+.next-btn{margin-top:26px;font-family:"Ma Shan Zheng",cursive;font-size:19px;cursor:pointer;padding:12px 36px;border:none;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 26px rgba(196,69,54,.4);transition:.3s;opacity:.45}
+.next-btn.ready{opacity:1;animation:bob 3s ease-in-out infinite}
+.next-btn:hover{transform:translateY(-4px) scale(1.05)}
+
+/* 手机通知提醒 */
+.phone{width:min(340px,84vw);background:#1c1410;border-radius:38px;padding:14px;box-shadow:0 40px 80px rgba(74,44,23,.35),inset 0 0 0 3px #3a2a1c;position:relative}
+.phone-notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:22px;background:#1c1410;border-radius:0 0 16px 16px;z-index:2}
+.phone-screen{background:linear-gradient(160deg,#3a2a1c,#241a12);border-radius:26px;min-height:440px;padding:52px 16px 18px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:flex-start}
+.news-notif{width:100%;background:rgba(255,253,247,.94);border-radius:20px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.3);cursor:pointer;text-align:left;transition:.3s;animation:bob 3s ease-in-out infinite}
+.news-notif:hover{transform:scale(1.03)}
+.n-head{font-size:12px;color:#9a7a58;letter-spacing:1px}
+.n-title{font-family:"Ma Shan Zheng",cursive;font-size:21px;color:var(--accent2);margin:6px 0 4px}
+.n-sub{font-size:13px;color:#8a6a4a}
+.news-detail{width:100%;background:#fff8ec;border:2px solid var(--gold);border-radius:20px;padding:16px;opacity:0;transform:translateY(-12px);max-height:0;overflow:hidden;transition:.5s;text-align:left}
+.news-detail.open{opacity:1;transform:none;max-height:360px}
+.news-detail p{font-size:13.5px;color:#7a5a3a;line-height:1.9}
+.news-detail b{color:var(--accent2)}
+
+/* 面食图片立体球：网格环绕、可缩放，点击后聚成“碳水” */
+#stage-carousel{background:radial-gradient(ellipse at 50% 120%,#ffd9a0,var(--bg) 60%)}
+.sphere-stage{position:relative;width:min(1050px,96vw);height:min(70vh,700px);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;cursor:grab}
+.sphere-stage.dragging{cursor:grabbing}
+.sphere-halo{position:absolute;width:min(680px,86vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(242,180,65,.18) 48%,transparent 70%);filter:blur(10px);pointer-events:none;transition:opacity 1s,transform 1s}
+.sphere-stage.formed .sphere-halo{opacity:.32;transform:scale(1.05)}
+.sphere{position:relative;width:0;height:0;transform-style:flat}
+.sphere-tile{position:absolute;left:0;top:0;width:var(--tile-size,28px);height:var(--tile-size,28px);margin:calc(var(--tile-size,28px)/-2) 0 0 calc(var(--tile-size,28px)/-2);border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:0 7px 16px rgba(116,70,28,.26);transform-origin:50% 50%;will-change:transform,opacity}
+.sphere-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile-label{position:absolute;left:0;right:0;bottom:0;padding:13px 4px 3px;background:linear-gradient(transparent,rgba(74,44,23,.78));color:#fff;font-size:9px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s;pointer-events:none}
+.sphere-tile:hover .tile-label{opacity:1}
+
+.sphere-stage.formed .tile-label{display:none}
+.sphere-hint{position:absolute;z-index:900;left:50%;bottom:-24px;transform:translateX(-50%);width:max-content;max-width:92%;padding:8px 16px;border-radius:999px;background:rgba(255,253,247,.82);border:1px solid rgba(226,112,58,.28);color:#8a5a32;font-size:13px;letter-spacing:.5px;box-shadow:0 8px 22px rgba(180,120,60,.14);pointer-events:none;text-align:center}
+#next2[disabled]{opacity:.55;cursor:not-allowed;animation:none}
+#stage-carousel.zoom-away{transition:transform 2.6s linear;transform:scale(3.2);transform-origin:50% 46%;pointer-events:none;animation:carZoomFade 2.6s linear forwards}
+@keyframes carZoomFade{0%,79%{opacity:1;filter:blur(0)}88%{opacity:.55;filter:blur(4px)}100%{opacity:0;filter:blur(9px)}}
+#hero.slow-enter .stage-inner{transition:opacity 2s cubic-bezier(.35,.1,.25,1) .1s,transform 1.9s cubic-bezier(.35,.1,.25,1) .1s,filter 1.7s ease .1s}
+@media(max-width:640px){
+  .sphere-stage{height:58vh;width:96vw}
+  .sphere-hint{bottom:-26px;font-size:11.5px;padding:7px 12px}
+  #stage-carousel .next-btn{margin-top:42px}
+}
+/* ===== 响应式增强：平板 / 手机 ===== */
+@media(max-width:940px){
+  .food-panel{position:static;min-height:0}
+}
+@media(max-width:640px){
+  /* 顶部导航：紧凑两行，高度由 JS 写入 --nav-h */
+  nav{padding:8px 10px;gap:4px 8px}
+  nav a{font-size:15px;padding:5px 11px}
+  /* 首屏 */
+  #hero{padding:calc(var(--nav-h,56px) + 34px) 18px 52px}
+  .float-food{display:none}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat-chip{padding:12px 10px;text-align:center}
+  .stat-chip b{font-size:24px}
+  .hero-news{padding:18px}
+  /* 板块间距收紧 */
+  section{padding:60px 5vw}
+  .sec-sub{margin-bottom:30px}
+  /* 地图卡片 */
+  #chinaMap{min-height:280px}
+  .map-card{padding:14px}
+  /* 时代切换：2×2 等宽，避免长标签独占一行 */
+  .era-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:440px;margin-left:auto;margin-right:auto}
+  .era-btn{width:100%;justify-content:center;padding:10px 12px;font-size:16.5px}
+  /* 引语选择：按钮竖排，杜绝第二行并排溢出 */
+  .qj-choice{padding:0 18px}
+  .qj-choice .qc-q{margin-bottom:30px}
+  .qc-btns{flex-direction:column;align-items:center;gap:14px}
+  .qc-btn{width:min(100%,300px);padding:14px 26px;text-align:center}
+  /* 悬浮音乐钮缩小，避免遮挡右下角内容 */
+  #bgmBtn{width:40px;height:40px;right:14px;bottom:14px;font-size:17px}
+  /* 弹窗 */
+  .modal-card{padding:22px 18px}
+  .modal-card .m-img{height:180px}
+  /* 时间轴箭头 */
+  .rail-arrow{width:34px;height:34px}
+}
+@media(max-width:380px){
+  nav a{font-size:14px;padding:5px 9px}
+  .hero-stats{gap:10px}
+  .stat-chip b{font-size:21px}
+  .qc-btn{font-size:16px;padding:13px 20px}
+}
+</style>
+</head>
+<body class="locked">
+<audio id="bgm" src="assets/bgm.m4a" loop preload="auto"></audio>
+<div hidden aria-hidden="true" data-image-preload>
+<img src="assets/img/n01.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n02.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n03.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n04.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n05.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n06.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n07.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n08.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n09.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n10.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n11.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n12.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n13.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n14.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n15.jpg" alt="" loading="eager" data-image-preload>
+<img src="assets/img/n16.jpg" alt="" loading="eager" data-image-preload>
+</div>
+<button id="bgmBtn" title="背景音乐">🎵</button>
+<nav>
+  <a href="#hero" target="_self" class="active">🍜 导入</a><a href="#sec-foods" target="_self">🗺️ 面食地图</a>
+  <a href="#sec-history" target="_self">⏳ 历史流变</a><a href="#sec-protect" target="_self">🛡️ 守护非遗</a>
+</nav>
+<div class="news-bar" style="display:none"><div class="news-track" id="newsTrack"></div></div>
+
+<!-- ===== 阶段一：手机新闻提醒 ===== -->
+<section id="stage-news" class="stage">
+  <div class="stage-inner">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="news-notif" id="newsNotif">
+          <div class="n-head">📰 消息提醒 · 刚刚</div>
+          <div class="n-title">刚刚！中餐申遗成功！</div>
+          <div class="n-sub">点击这条提醒，查看详情 →</div>
+        </div>
+        <div class="news-detail" id="newsDetail">
+          <p><b>2026年12月1日</b>，联合国教科文组织保护非物质文化遗产政府间委员会第21届常会在福建厦门通过评审：「中餐——中国人关于食物烹饪及享用的知识和实践」列入人类非物质文化遗产代表作名录。至此，中国以<b>46项</b>非遗总数继续稳居世界第一。</p>
+        </div>
+      </div>
+    </div>
+    <button class="next-btn" id="next1">下拉进入非遗面食图集 ▼</button>
+  </div>
+</section>
+
+<!-- ===== 阶段二：两列错速视差面食墙 ===== -->
+<section id="stage-carousel" class="stage hidden">
+  <div class="stage-inner">
+    <div class="sphere-stage" id="sphereStage" aria-label="面食图片铺陈在凸起的弧形巨幕上，可拖动、滚轮或双指缩放，点击后聚成碳水">
+      <div class="sphere-halo"></div>
+      <div class="sphere" id="sphere"></div>
+      <div class="sphere-hint" id="sphereHint">拖动旋转 · 滚轮/双指缩放</div>
+    </div>
+    <button class="next-btn" id="next2" disabled>点击球体，聚成碳水</button>
+  </div>
+</section>
+
+<header id="hero" class="stage hidden">
+<div class="stage-inner">
+  <span class="steam" style="left:12%;bottom:20%">♨️</span>
+  <span class="steam" style="left:78%;bottom:15%;animation-delay:1.5s;font-size:80px">♨️</span>
+  <span class="steam" style="left:45%;bottom:8%;animation-delay:3s;font-size:48px">♨️</span>
+  <span class="float-food" style="left:8%;top:24%">🥟</span>
+  <span class="float-food" style="left:85%;top:20%;animation-delay:1.1s">🍜</span>
+  <span class="float-food" style="left:14%;top:70%;animation-delay:.7s">🫓</span>
+  <span class="float-food" style="left:80%;top:72%;animation-delay:1.6s">🍪</span>
+  <h1>碳水那些事儿<br>——中国非遗面食的时空穿越之旅</h1>
+  <p class="sub">一碗面里，藏着中国人的来路与归途</p>
+  <div class="hero-stats">
+    <div class="stat-chip"><b>16</b><span>项国家级非遗面食技艺</span></div>
+    <div class="stat-chip"><b>9</b><span>个省级地区</span></div>
+    <div class="stat-chip"><b>2008–2021</b><span>四批名录入选跨度</span></div>
+    <div class="stat-chip"><b>8.5万+</b><span>全国兰州牛肉面门店</span></div>
+  </div>
+  <div class="scroll-hint">▼ 下拉开启这场碳水之旅 ▼</div>
+</div>
+</header>
+
+<section id="sec-foods">
+  <h2 class="sec-title rv">碳水地图 · 东南西北尝一口</h2>
+  <p class="sec-sub rv">基于自然资源部标准地图数据，16条“传统面食制作技艺”（Ⅷ-160）名录记录星布于9省<br>悬停（或点击）高亮省份，右侧端上当地非遗面食的实拍图</p>
+  <div class="divider rv"></div>
+  <div id="map-wrap" style="margin-top:44px">
+    <div class="map-card rv" id="mapCard" style="position:relative">
+      <div id="mapLoading">🍜 正在加载标准地图数据……</div>
+      <svg id="chinaMap" viewBox="0 0 760 640"></svg>
+      <div class="map-note">▲ 底图数据：DataV.GeoAtlas（自然资源部标准地图）· 示意用途</div>
+    </div>
+    <div class="food-panel rv" id="foodPanel">
+      <h3 class="hua" style="font-size:26px;color:var(--accent2);margin-bottom:6px" id="panelTitle">👋 欢迎光临碳水宇宙</h3>
+      <p style="font-size:14px;color:#9a7a58;margin-bottom:16px" id="panelHint">将鼠标悬停在左侧地图省份上，这里会端上当地的非遗面食实拍</p>
+      <div id="foodList"></div>
+    </div>
+  </div>
+  <div class="pies-grid">
+    <div class="pie-card rv">
+      <h3>省份占比</h3>
+      <svg id="pieProv" viewBox="0 0 380 320" width="100%"></svg>
+    </div>
+    <div class="pie-card rv">
+      <h3>入选批次</h3>
+      <svg id="pieBatch" viewBox="0 0 380 320" width="100%"></svg>
+    </div>
+    <div class="pie-card rv">
+      <h3>工艺形态</h3>
+      <svg id="pieType" viewBox="0 0 380 320" width="100%"></svg>
+    </div>
+  </div>
+</section>
+
+<section id="sec-history">
+  <h2 class="sec-title rv">历史流变 · 时光机即刻启动</h2>
+  <p class="sec-sub rv">切换时代标签，看16项面食技艺如何穿过时间；下方“扩散流变”呈现每种面食从产地走向何方</p>
+  <div class="divider rv"></div>
+  <div class="era-tabs rv" id="eraTabs" style="margin-top:44px">
+    <button class="era-btn active" data-era="origin">🐉 传说与源流</button>
+    <button class="era-btn" data-era="brand">🏮 老字号创立</button>
+    <button class="era-btn" data-era="heritage">📜 非遗入选</button>
+    <button class="era-btn" data-era="now">🚀 当代之变</button>
+  </div>
+  <div id="tlWrap" class="rv">
+    <div class="era-rail">
+      <div class="rail-viewport" id="railViewport">
+        <svg class="rail-arc" id="railArc" preserveAspectRatio="none">
+          <path class="arc-base" id="arcBase"></path>
+          <path class="arc-progress" id="arcProgress"></path>
+        </svg>
+        <button class="rail-arrow rail-prev" id="railPrev" aria-label="上一个事件">‹</button>
+        <button class="rail-arrow rail-next" id="railNext" aria-label="下一个事件">›</button>
+        <div class="rail-count" id="railCount"></div>
+        <div id="railNodes"></div>
+        <div class="rail-caption" id="railCaption">
+          <div class="cap-inner" id="capInner">
+            <p id="capText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flow-box">
+    <h3 class="rv">🧭 十六种面食的「扩散半径阶梯图」</h3>
+    <p class="flow-note rv">每个圆点代表原文明确提到的一个目的地、区域或渠道节点；横向越靠右，表示传播范围越远。橙红渐变轨迹与金色流光标出从产地向外传播的方向。可定位城市按代表性坐标估算直线距离，“全国”“多省市”“区域网络”等聚合表述不虚构单一里程。台湾、香港属于中国境内；法国、日本、东南亚等才计入海外/跨境。</p>
+    <div class="radius-filters rv" id="radiusFilters" role="group" aria-label="按传播距离筛选">
+      <button class="radius-filter active" data-tier="all" type="button">全部</button>
+      <button class="radius-filter" data-tier="0" type="button">本地/省内</button>
+      <button class="radius-filter" data-tier="1" type="button">邻省/区域</button>
+      <button class="radius-filter" data-tier="2" type="button">跨省/全国</button>
+      <button class="radius-filter" data-tier="3" type="button">海外/跨境</button>
+    </div>
+    <div class="radius-legend rv" aria-hidden="true">
+      <span><i class="t0"></i>本地/省内：约 ≤300 km</span>
+      <span><i class="t1"></i>邻省/区域：约 300–1000 km</span>
+      <span><i class="t2"></i>跨省/全国：&gt;1000 km 或聚合网络</span>
+      <span><i class="t3"></i>海外/跨境：境外目的地</span>
+    </div>
+    <div class="radius-wrap rv">
+      <div id="radiusChart" role="img" aria-label="十六种非遗面食按传播距离分层的扩散半径图"></div>
+      <div class="radius-detail" id="radiusDetail">
+        <div class="sd-head"><span class="sd-title">点击圆点探索传播半径</span><button class="sd-reset" id="sdReset" type="button">重置选择</button></div>
+        <p class="sd-empty">横向层级表示距离与范围，纵向为面食名称。悬停圆点可查看目的地、估算距离和口径；点击圆点后，下方列出该面食的完整流变路径与每个节点的分层依据。</p>
+      </div>
+    </div>
+    <details class="route-full rv">
+      <summary>查看全部 16 条完整流变路径</summary>
+      <div class="flow-chips" id="flowChips"></div>
+    </details>
+  </div>
+</section>
+
+<section id="sec-protect">
+  <h2 class="sec-title rv">非遗守护 · 传承人们在路上</h2>
+  <p class="sec-sub rv">先听听传承人们的心里话，再点亮 16 项面食各自的守护故事；读完全部故事后，让它们汇聚成一句话</p>
+  <div class="divider rv" style="margin-bottom:10px"></div>
+
+  <div id="quoteJourney">
+    <div class="qj-sticky">
+      <div class="qj-lines" id="qjLines">
+        <div id="qjDust" aria-hidden="true"></div>
+        <div class="qj-line" data-i="0">
+          <div class="qj-viewport"><div class="qj-track" style="--dur:48s">
+            <div class="qj-group">
+              <span class="qj-q">“一斤面三两水，五更和味更美。”<cite>——赵喜平，太原刀削面五代传承人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“没有巧办法，只有笨功夫。简单的事情重复做就是不简单，平凡的事天天做就是不平凡。”<cite>——韩玉龙，青海拉面师傅</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“相融互通，就是最好的传承。”<cite>——王张龙，刀削面制作技艺省级传承人</cite></span><span class="qj-sep">✦</span>
+            </div>
+          </div></div>
+        </div>
+        <div class="qj-line dir-rev" data-i="1">
+          <div class="qj-viewport"><div class="qj-track" style="--dur:39s">
+            <div class="qj-group">
+              <span class="qj-q">“做好一碗面，要将心比心，想想自己吃一碗面，会有什么要求？”<cite>——马文斌，兰州牛肉面第四代传人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“我一天也没离开过灶头，是因为热爱。看着客人们吃得开心，我就满足了。”<cite>——乌平，西安同盛祥泡馍师傅</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“手艺在人身上，总得有人接着守，传下去。”<cite>——乌平，西安同盛祥泡馍师傅</cite></span><span class="qj-sep">✦</span>
+            </div>
+          </div></div>
+        </div>
+        <div class="qj-line" data-i="2">
+          <div class="qj-viewport"><div class="qj-track" style="--dur:56s">
+            <div class="qj-group">
+              <span class="qj-q">“凡事都没有捷径，尤其是工作。首先要热爱自己从事的行业，用心去学习，才有可能成功。”<cite>——游玉敏，南翔小笼第六代传承人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“口感上还是不如人工包出来的。”<cite>——李建钢，南翔小笼第六代传承人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“只有基本功扎实了，才能制作出受食客喜爱的南翔小笼。”<cite>——陈亦鸿，南翔小笼第七代传承人</cite></span><span class="qj-sep">✦</span>
+            </div>
+          </div></div>
+        </div>
+        <div class="qj-line dir-rev" data-i="3">
+          <div class="qj-viewport"><div class="qj-track" style="--dur:35s">
+            <div class="qj-group">
+              <span class="qj-q">“非遗手艺，好看是其次，扎实、正宗、地道，才是根本。”<cite>——王青艾，稷山麻花传承人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“我们坚持这么做，就是为了守住那个酥脆的老味道。”<cite>——赵淑萍，临猗传统麻花手艺人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“无论行业如何变迁，坚守品质、尊重传统，始终是我们的底线。”<cite>——陈建兵，陈麻花传承人</cite></span><span class="qj-sep">✦</span>
+            </div>
+          </div></div>
+        </div>
+        <div class="qj-line" data-i="4">
+          <div class="qj-viewport"><div class="qj-track" style="--dur:44s">
+            <div class="qj-group">
+              <span class="qj-q">“打馕是个良心活，一定要有耐心，这是爸爸教给我的，最重要的就是和面还有馕坑的温度。”<cite>——阿里木江·热西提，库车大馕第六代传承人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“做手艺人，要对自己的手艺有信心，才可以做得好。和做人一样，用心去做，肯定会成功。”<cite>——赵一均，缙云烧饼传承人</cite></span><span class="qj-sep">✦</span>
+              <span class="qj-q">“将缙云烧饼传下去，是我们的责任。”<cite>——赵陈昌，缙云烧饼“00 后”青年</cite></span><span class="qj-sep">✦</span>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      <div class="qj-dots" id="qjDots"></div>
+      <div class="qj-scrolltip">继续下滑，听传承人们的话 ↓</div>
+      <div class="qj-choice" id="qjChoice">
+        <p class="qc-q">非遗离我们并不遥远，读到这里，你愿意把哪一件小事带进日常？</p>
+        <div class="qc-mask">
+          <div class="qc-veil"></div>
+          <div class="qc-btns">
+            <button class="qc-btn" type="button">记住一道菜的名字</button>
+            <button class="qc-btn" type="button">认出一道工序</button>
+            <button class="qc-btn" type="button">走进一家小店</button>
+          </div>
+        </div>
+        <p class="qc-tip" id="qcTip"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="bubbleGate">
+    <div id="bubbleStage">
+      <div id="finale">
+        <h3>面食的“远行”有三种形式——<br>成品走向异地，厨师带着经验开店，学习者把技法带回家。</h3>
+        <p>而守护也有三种答案：食客愿意继续吃，制作者能够继续做，后来者有机会继续学。在“有人做、有人吃、有人学”的日常关系里，传统才有了向未来延伸的条件。<br><br>——这，就是中华碳水们挺过时空穿越的真谛。</p>
+      </div>
+    </div>
+    <p class="gather-hint" id="seenHint">已点亮 0 / 16 个守护故事</p>
+    <button id="gatherBtn">中华碳水们想对你说——</button>
+  </div>
+</section>
+
+<div id="modal"><div class="modal-card">
+  <button class="modal-x" id="modalX">✕</button>
+  <img id="mImg" src="assets/img/n15.jpg" alt=""><h3 id="mName"></h3><span class="tag" id="mTag"></span>
+  <p id="mText"></p>
+</div></div>
+
+<footer>
+  数据来源：中国非物质文化遗产网（Ⅷ-160）及文中引用公开报道、年报 · 检索核实日 2026-12-18<br>
+  《碳水那些事儿——中国非遗面食的时空穿越之旅》 · 数据新闻课程作品 · 面食实拍图来自网络公开图片，仅作课程展示
+</footer>
+
+<script>
+const FOODS = {
+"山西":[
+ {name:"龙须拉面和刀削面",img:"assets/img/n01.jpg",tag:"2008年入选·第二批",desc:"抻拉与刀削双技合一，面叶形似柳叶，棱面分明",spread:"太原<span class='arrow'>→</span>北京·上海世博会(2010日销千碗)",protect:"2025中国非遗面食大会设刀削面比赛与龙须拉面展演，观众可现场互动；刀削面已成山西文旅推介的展演名片。",ingredient:"高筋面粉加水、盐与蓬灰，醒面后反复抻拉成细若龙须的面条；刀削面则把面团揉成筒状，用弧形削刀削成中厚边薄、棱锋分明的柳叶形面叶，沸水煮熟，浇猪肉丁、茄子、西红柿等卤汁。",taste:"龙须面细滑筋道；刀削面外滑内筋、软而不粘，卤香浓郁，佐以陈醋更开胃。"},
+ {name:"抿尖面和猫耳朵",img:"assets/img/n02.jpg",tag:"2008年入选·第二批",desc:"抿床压孔、指尖捻推，细小面块承接汤汁浇头",spread:"太原<span class='arrow'>→</span>晋中晋北·法国·台湾(面艺演出)",protect:"太原市文化馆2022年云展览记录省级代表性传承人韩青林保的和面、饧面经验；检察机2024年走访企业提供商标保护咨询。",ingredient:"抿尖以豌豆面与小麦面调成软糊，经抿尖床筛孔抿入沸水，成一寸多长的扭曲面节；猫耳朵将面擀片切块，用拇指推捻成耳状，煮熟后浇豆腐、土豆、豆角等素卤或荤素打卤。",taste:"抿尖带淡淡豆香、清淡爽口；猫耳朵筋滑利口、卷吸汤汁，可配韭黄、芝麻、辣酱与香菜。"},
+ {name:"稷山传统面点",img:"assets/img/n04.jpg",tag:"2011年入选·第三批",desc:"十八道工序，香、甜、酥、脆四味分化",spread:"稷山<span class='arrow'>→</span>晋南·西安<span class='arrow'>→</span>20多省市·缅甸·印尼",protect:"王青艾15岁学艺，2005年起招纳学徒、培训社会人员并带学员参加展会交流，让学习者接触完整制作流程。",ingredient:"以晋南小麦粉、老面发酵并加碱中和，热油浇面粉调成油酥，拌入椒盐、小茴香，擀片抹酥、卷叠成型，入鏊或吊炉烘烤；麻花则以毛棉油低温炸制。",taste:"饼子外皮层层酥香、内瓤松软，咸香带麦香；麻花金黄酥脆、久放不回潮。"},
+ {name:"太谷饼",img:"assets/img/n09.jpg",tag:"2021年入选·第五批",desc:"芝麻酥软烤饼，面粉、冰糖、胡麻油、蜂蜜成方",spread:"太谷<span class='arrow'>→</span>走西口通道：包头·张家口·呼和浩特·恰克图",protect:"鑫炳记文化园入选2023年太谷非遗研学线路体验点，游客可DIY制饼；企业以博物馆、体验馆结合生产开展传承。",ingredient:"精白面配白冰糖、小米粞（麦芽糖）、胡麻油、蜂蜜及碱面、苏打，经发酵、烫面、揉制、粘脱皮白芝麻，入吊炉文火翻烤而成。",taste:"茶黄酥软、甜而不腻、酥而不碎，久放仍绵软，芝麻香与蜜香交融。"}],
+"天津":[
+ {name:"天津“狗不理”包子",img:"assets/img/n03.jpg",tag:"2011年入选·第三批(扩展)",desc:"水馅半发面，捏褶如菊花，形似菊瓣",spread:"天津<span class='arrow'>→</span>东北·华北·华东·华南(速冻+电商)",protect:"以师带徒、技术比武传授手艺；2023年师傅王立权在手工包子车间直播讲解揪剂、擀皮、打馅、包制全过程。",ingredient:"肥瘦猪肉按三比七剁馅，分次加入姜水、酱油、排骨汤、香油、姜末、葱末调成水馅；面皮用半发面，擀薄后捏出十五至二十二个菊花褶，旺火蒸约五分钟。",taste:"皮薄馅足、汁多油润却不肥腻，鲜香浓郁，褶花如白菊。"},
+ {name:"桂发祥十八街麻花",img:"assets/img/n05.jpg",tag:"2014年入选·第四批",desc:"白面条、芝麻条、含馅条合拢拧制，层次丰富",spread:"天津<span class='arrow'>→</span>北京·雄安新区(直营)+电商",protect:"李辉忠改进设备的同时保留核心搓制工艺，培养各级麻花技师近百人；公司入选2023—2025年度国家级非遗生产性保护示范基地。",ingredient:"以面粉、植物油、白糖为主，加桂花、芝麻仁、青红丝、闽姜、核桃仁等十余种小料制成酥馅；经发肥、熬糖、烫酥、压条、搓条，白条与麻条夹馅拧花后油炸。",taste:"香甜酥脆、馅丰不腻、久放不绵，桂花与果仁的复合香气突出。"}],
+"吉林":[
+ {name:"李连贵熏肉大饼",img:"assets/img/n08.jpg",tag:"2021年入选·第五批",desc:"老汤熏肉配油酥烙饼，饼、肉、酱、葱一套食用",spread:"梨树<span class='arrow'>→</span>四平·沈阳<span class='arrow'>→</span>23省307家加盟店",protect:"1997年建立传承基地，形成王开祯→程年→温呈祥的清晰师徒谱系；师徒协作研发玉米面千层饼，老技法对接新原料。",ingredient:"鲜猪肉用十余味中草药的百年老汤煮熟，再以红糖等熏制；大饼取煮肉老汤油加花椒、盐调成油酥，和面、抹酥、叠擀后烙至金黄。",taste:"熏肉肥而不腻、瘦而不柴、熏香沁脾；饼外酥里软、层薄起酥，配甜面酱与葱丝卷食，饼有肉味、肉含药香。"}],
+"上海":[
+ {name:"南翔小笼馒头",img:"assets/img/n06.jpg",tag:"2014年入选·第四批(扩展)",desc:"不发酵薄皮包肉馅与肉皮冻，蒸制后皮薄汤盈",spread:"南翔镇<span class='arrow'>→</span>城隍庙<span class='arrow'>→</span>上海·香港·日本·东南亚",protect:"2021年起与广西学校校企合作，截至2025年接收5批学生、5人留用——从百色来的农伟经实习考核成为正式员工。",ingredient:"精白面粉紧酵（不发酵）擀成薄皮；猪前腿夹心肉剁馅，以隔年老母鸡鸡汤熬成的肉皮冻拌入，加姜末、盐、酱油、糖，可配蟹粉、虾仁，每只折褶十四至十八个，旺火蒸约五分钟。",taste:"皮薄汁多、肉馅鲜嫩，一咬一包汤，鲜而不腻，佐姜丝香醋最佳。"}],
+"浙江":[
+ {name:"邵永丰麻饼",img:"assets/img/n07.jpg",tag:"2021年入选·第五批",desc:"双面上麻、吊炉烘烤，翻转上麻是最具辨识度的动作",spread:"衢州<span class='arrow'>→</span>金华·杭州·宁波<span class='arrow'>→</span>菲律宾·新加坡",protect:"2023年走进衢州职业技术学院现场授艺；设大师工作室与儿童研学基地，手艺从生产现场延伸至校园。",ingredient:"以黑白芝麻为主料，配面粉、饴糖、瓜仁、果仁（亦可加椒盐、玫瑰等），经调馅、包馅、压饼、双面上麻，入上下两层吊炉以白炭双面烘烤。",taste:"外酥里嫩、芝麻香浓，以白边红心为起锅标准，甜咸皆宜、馅心丰富。"},
+ {name:"缙云烧饼",img:"assets/img/n10.jpg",tag:"2021年入选·第五批(扩展)",desc:"面团裹猪肉与缙云菜干，贴入陶胆烧饼桶烤制",spread:"缙云<span class='arrow'>→</span>全国826家示范店<span class='arrow'>→</span>马德里·圣保罗",protect:"2021年8位烧饼大师结对42位徒弟，26人经师带徒获高级师傅职业资格；外国学员来缙云学艺后带手艺回国。",ingredient:"小麦粉老面发酵，包入经轻盐回卤、三蒸三晒的缙云九头芥菜干与肥瘦猪肉丁、葱花，刷糖水、撒芝麻，贴入陶胆烧饼桶壁，白炭高温烤约三分钟。",taste:"饼皮金黄松脆、内里软糯，麦香、肉香与菜干香层层交融，油而不腻。"}],
+"陕西":[
+ {name:"老孙家羊肉泡馍",img:"assets/img/n11.jpg",tag:"2021年入选·第五批",desc:"花椒汤底，食客亲手掰馍参与烹制",spread:"西安<span class='arrow'>→</span>北京(老西安饭庄吸收其做法)",protect:"刘保全1996年师从王晓军后授徒二十余人；2026年传承人甄毅开展学生研学，并尝试降低用油的改良。",ingredient:"饦饦馍亲手掰成黄豆粒大小，配熟羊肉、粉丝、黄花菜、木耳，加牛羊肉原汤与化油，单锅武火煮制；原汤以牛羊骨、肉加十余种香料慢熬而成。",taste:"汤清肉烂、馍筋耐煮，鲜醇不膻，配糖蒜、辣酱、香菜，可做干泡、口汤、水围城。"},
+ {name:"西安贾三灌汤包子",img:"assets/img/n12.jpg",tag:"2021年入选·第五批",desc:"熬汤、绞馅、擀皮、包馅，面皮肉馅汤汁合一",spread:"西安回坊<span class='arrow'>→</span>陕西·宁夏·青海·京津",protect:"传承依靠家族与师徒双轨；经营者整理历史影像与文字资料，并把“培养师傅”放在开店扩张之前。",ingredient:"黄河滩小麦粉（可掺荞麦、玉米粉）擀成薄如纸的死面皮；秦川牛肉或羊肉绞馅，以牛骨髓原汤（或肉皮冻）拌入，经熬汤、绞馅、擀皮、包制、果木笼速蒸，共二十八道工序。",taste:"皮薄如纸、筋韧柔穰，馅嫩含汤、佐汁香浓，提起像香囊、放下似石榴。"}],
+"甘肃":[
+ {name:"兰州牛肉面",img:"assets/img/n13.jpg",tag:"2021年入选·第五批",desc:"一清二白三红四绿，面团溜条抻拉现拉现煮",spread:"兰州<span class='arrow'>→</span>全国8.5万家门店",protect:"非遗进校园、传承人展演常态化开展；市文化馆牵头举办牛肉面主题面碗文创设计大赛，让一碗面走进公共视野。",ingredient:"高筋面粉加蓬灰（或专用和面剂）与盐，经三遍水、三遍灰反复揉制、溜条、抻拉成多种面型；牛肉、牛骨加二十余种香料文火熬汤，煮面后浇汤，配萝卜、牛肉丁、蒜苗香菜与油泼辣子。",taste:"汤清味鲜、面滑筋道，一清二白三红四绿五黄，辣香而不燥。"}],
+"宁夏":[
+ {name:"中宁蒿子面",img:"assets/img/n14.jpg",tag:"2021年入选·第五批",desc:"沙蒿籽入面，擀薄晾叠切制，配荤素臊子",spread:"中宁<span class='arrow'>→</span>北京·上海·天津+全国学员赴宁学艺",protect:"于振玲2007年建起加工间与传承培训中心，开展免费培训、妇女创业支持；2025年入选国家级代表性传承人。",ingredient:"高筋面粉掺百分之三至五的沙蒿籽粉与碱水，经和、揉、醒、擀、晾、叠、薄切，煮熟过凉；臊子以羊肉（或猪、牛、鸡肉）配青萝卜、土豆、豆腐、香菇等切丁炒制。",taste:"汤清面筋、爽滑绵长，蒿籽自带清香，臊子鲜香，面条细如丝线。"}],
+"新疆":[
+ {name:"馕",img:"assets/img/n15.jpg",tag:"2021年入选·第五批(扩展)",desc:"和面、戳花、贴入馕坑，油馕肉馕芝麻馕多样",spread:"新疆14地州<span class='arrow'>→</span>河北保定·石家庄·定州+上海百店",protect:"库车大馕工坊师傅带徒弟，53名职工中35名为打馕师傅；2025年热西提·依米提、哈塔木沙·努尔入选国家级代表性传承人。",ingredient:"小麦粉加盐水、酵面（亦可加牛奶、鸡蛋、糖、油）和面发酵，擀成圆饼、戳花，蘸芝麻、皮芽子（洋葱）等，贴入馕坑高温烤制；另有油馕、肉馕、芝麻馕等。",taste:"外脆内软、麦香浓郁，芝麻与洋葱香气扑鼻，耐储存、易携带。"},
+ {name:"塔塔尔族传统糕点",img:"assets/img/n16.jpg",tag:"2021年入选·第五批(扩展)",desc:"奶酪、蜂蜜、牛奶与面团，巴哈力、皮洛克形态各异",spread:"塔城<span class='arrow'>→</span>乌鲁木齐(2026年洋婆婆面包店)·沈阳展销",protect:"再屯娜在制作订单之外持续带徒，已教授100多位来自不同民族的学徒；家庭工坊中后辈同时学习制作、直播与经营。",ingredient:"面粉、鸡蛋、蜂蜜、白砂糖、清油（或羊油、奶油）、牛奶、可可粉、苏打调成面糊，拌入核桃仁、杏仁、葡萄干后入炉烘烤；古拜底埃等则以奶酪、奶油、杏干烤制。",taste:"松软绵密、甜润酥香，果仁脆香与蜂蜜奶香交融。"}]
+};
+
+/* ===== 实拍图托管映射（替换本地占位） ===== */
+/* ===== 实拍图本地映射（GitHub Pages 自托管） ===== */
+const NAME_IMG={
+"龙须拉面和刀削面":"assets/img/n01.jpg",
+"抿尖面和猫耳朵":"assets/img/n02.jpg",
+"稷山传统面点":"assets/img/n04.jpg",
+"太谷饼":"assets/img/n07.jpg",
+"天津“狗不理”包子":"assets/img/n03.jpg",
+"桂发祥十八街麻花":"assets/img/n05.jpg",
+"李连贵熏肉大饼":"assets/img/n08.jpg",
+"南翔小笼馒头":"assets/img/n06.jpg",
+"邵永丰麻饼":"assets/img/n09.jpg",
+"缙云烧饼":"assets/img/n10.jpg",
+"老孙家羊肉泡馍":"assets/img/n11.jpg",
+"西安贾三灌汤包子":"assets/img/n12.jpg",
+"兰州牛肉面":"assets/img/n13.jpg",
+"中宁蒿子面":"assets/img/n14.jpg",
+"馕":"assets/img/n15.jpg",
+"塔塔尔族传统糕点":"assets/img/n16.jpg",
+};
+Object.values(FOODS).forEach(arr=>arr.forEach(f=>{if(NAME_IMG[f.name])f.img=NAME_IMG[f.name];}));
+
+const ERAS = {
+origin:[["清代以前","面香越千年","猫耳朵与北魏《齐民要术》所载“馎饦”形似；馕可溯至哈密五堡考古与《齐民要术》胡饼记载——连续传承仍缺少完整记录。"],
+["清代咸丰年间","太谷饼诞生","太谷饼在晋商重镇太谷形成；民间传说与宫廷故事始终与面食源流交织，需以“相传”视之。"],
+["1871年","南翔小笼改良","上海日华轩店主黄明贤改良当地大肉馒头：缩小个头、皮薄汁多，南翔小笼的早期形态登场。"],
+["19世纪","塔塔尔糕点入疆","技艺随塔塔尔族从中亚迁入新疆扎根塔城；再屯娜家族祖辈1915年定居塔城，节庆糕点家学延续。"],
+["1884 / 1898年","回坊双璧","贾氏兄弟在西安回坊经营馍庄；孙广贤、孙万年叔侄创老孙家泡馍——西北面食百年脉络在街巷展开。"]],
+brand:[["1821年","赵氏四味坊","稷山麻花品牌起点；1992年王青艾再创业，老味道走向现代企业。"],
+["1858 / 1882年","狗不理","老字号档案记创立年1858；非遗项目简介记1882开“德聚号”——两份材料并存，品牌历史留待细考。"],
+["1859年","鑫炳记","太谷饼现代品牌起点；2011年注册公司，2015年建起文化园。"],
+["1896年","邵永丰麻饼","邵芳恭师从徐大丰创办麻饼店；2001年徐成正创立现代公司，手艺与字号代代相接。"],
+["1908年","李连贵","李连贵闯关东，在吉林梨树买卖街经营“兴盛厚”；老中医授秘方的故事成为品牌叙事。"],
+["1927年","桂发祥十八街","刘老八在天津东楼十八街经营麻花铺；1980年起注册商标、建立企业标准。"]],
+heritage:[["2008年","第二批国家级非遗","龙须拉面和刀削面、抿尖面和猫耳朵入选——“拉、削、抿、捻”的山西手上功夫率先登榜。"],
+["2011年","第三批·扩展项目","天津“狗不理”包子、稷山传统面点入选，保护版图伸向华北。"],
+["2014年","第四批·扩展项目","南翔小笼馒头、桂发祥十八街麻花入选，东南与津门的味道获得国家级身份。"],
+["2021年","第五批·大丰收","太谷饼、李连贵、邵永丰、缙云烧饼、老孙家、贾三、兰州牛肉面、中宁蒿子面、馕、塔塔尔糕点等10项集中入选——16条名录记录至此齐备。"],
+["2025年","代表性传承人认定","于振玲（蒿子面）、热西提·依米提与哈塔木沙·努尔（馕）等进入第六批国家级非遗代表性传承人名单。"]],
+now:[["全国8.5万家","兰州牛肉面","2026年数据显示全国门店8.5万家、兰州本地1500多家；产业链半年营收560亿元，预包装进入1700余家商超。"],
+["826家+8000余个","缙云烧饼","截至2025年底全国示范店826家、草根摊点8000余个；西班牙马德里开出示范店，外国学员学艺归国。"],
+["年售2400万只","南翔小笼","仅南翔镇年售近2400万只、销售额近3600万元；速冻小笼经冷链飞往青海、内蒙古乃至海外。"],
+["23省307家加盟店","李连贵熏肉大饼","2024年门店网络遍布23个省级地区；玉米面千层饼等新品让老技法对接新原料。"],
+["年销500万枚","库车大馕","线上线下售往全国，北京、上海、哈尔滨顾客快递回购；天然气馕坑与直播带货并进入工坊。"],
+["一人宴新物种","贾三灌汤包","“长安十三味·一人宴”、藤椒沙葱时令口味登场；经营者说：先把人培养好，再把店开出去。"]]
+};
+
+/* ===== 顶部快讯（已隐藏） ===== */
+
+/* ===== 地图（标准地图底图，运行时加载） ===== */
+const PNAME={'新疆维吾尔自治区':'新疆','甘肃省':'甘肃','宁夏回族自治区':'宁夏','山西省':'山西','陕西省':'陕西','天津市':'天津','吉林省':'吉林','上海市':'上海','浙江省':'浙江'};
+const DISPLAY={'新疆':'新疆维吾尔自治区','宁夏':'宁夏回族自治区'};
+(function renderMap(){
+  const g=window.CHINA_GEO, loadEl=document.getElementById('mapLoading');
+  if(!g||!g.features){loadEl.textContent='⚠️ 地图数据缺失，请刷新页面';return;}
+  const svg=document.getElementById('chinaMap');
+  const W=760,H=640,L=73.5,R=135.1,T=54,B=16;
+  const px=lng=>(lng-L)/(R-L)*W, py=lat=>(T-lat)/(T-B)*H;
+  const valid=pt=>pt&&typeof pt[0]==='number'&&typeof pt[1]==='number'&&isFinite(pt[0])&&isFinite(pt[1]);
+  /* 天津、上海：移到相邻空白并配引导线；其余省份标签置于本省版图内，不加引导线 */
+  const LABEL={'天津':[118.7,38.4],'上海':[122.1,30.9]};
+  const INNER={'甘肃':[103.7,34.5],'浙江':[120.9,29.6],'宁夏':[106.3,39.1]};
+  /* 无面食数据的省级行政区仅作版图底图与名称标注（如内蒙古自治区） */
+  const CTX={'内蒙古自治区':[113.8,44.2]};
+  const ringPath=ring=>ring.filter(valid).map((pt,i)=>(i?'L':'M')+px(pt[0]).toFixed(1)+','+py(pt[1]).toFixed(1)).join('')+'Z';
+  let s='';
+  g.features.forEach(f=>{
+    const nm=f.properties.name, short=PNAME[nm];
+    /* Polygon 与 MultiPolygon 统一为“多边形数组”处理，修复内蒙古等单多边形省份不绘制的问题 */
+    const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+    const d=polys.map(rings=>rings.map(ringPath).join('')).join('');
+    if(!/^M/.test(d)) return;
+    if(!nm) return; /* 无名称的南海岛礁要素不在主图重复绘制，统一放入附图；其余省份均作底图绘制 */
+    const cls=short?'prov':'prov-ctx';
+    s+='<path d="'+d+'" class="'+cls+'" data-nm="'+(short||'')+'" fill="'+(short?'#e9b458':'#f3ead9')+'"/>';
+    const c=f.properties.center&&valid(f.properties.center)?f.properties.center:null;
+    const pos=LABEL[short]||INNER[short]||c;
+    const label=DISPLAY[short]||short;
+    if(short&&pos){
+      if(LABEL[short]&&c){s+='<line x1="'+px(c[0]).toFixed(1)+'" y1="'+py(c[1]).toFixed(1)+'" x2="'+px(pos[0]).toFixed(1)+'" y2="'+py(pos[1]).toFixed(1)+'" stroke="#a5673f" stroke-width="1" opacity=".6"/>';}
+      s+='<text class="pl" x="'+px(pos[0]).toFixed(1)+'" y="'+py(pos[1]).toFixed(1)+'" font-size="'+(DISPLAY[short]?13:15)+'">'+label+'</text>';
+    }
+    if(CTX[nm]){
+      const p=CTX[nm];
+      s+='<text class="pl-ctx" x="'+px(p[0]).toFixed(1)+'" y="'+py(p[1]).toFixed(1)+'">内蒙古自治区</text>';
+    }
+  });
+  /* 南海诸岛附图：海南岛、台湾岛、南海岛礁；断续线为南海九段，另含台湾以东东海有关线段（共 10 段） */
+  const IX=604,IY=426,IW=148,IH=206,LNG0=107.3,LNG1=123.6,LAT0=3.0,LAT1=25.6;
+  const sc=Math.min(IW/(LNG1-LNG0),IH/(LAT1-LAT0));
+  const ix0=IX+(IW-(LNG1-LNG0)*sc)/2, iy0=IY+(IH-(LAT1-LAT0)*sc)/2;
+  const ix=lng=>ix0+(lng-LNG0)*sc, iy=lat=>iy0+(LAT1-lat)*sc;
+  const insetRing=ring=>ring.filter(valid).map((pt,i)=>(i?'L':'M')+ix(pt[0]).toFixed(1)+','+iy(pt[1]).toFixed(1)).join('')+'Z';
+  s+='<g id="southSeaInset">';
+  s+='<rect class="inset-box" x="'+IX+'" y="'+IY+'" width="'+IW+'" height="'+IH+'" rx="10"/>';
+  g.features.forEach(f=>{
+    const nm=f.properties.name;
+    if(nm==='海南省'||nm==='台湾省'||!nm){
+      const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+      polys.forEach(rings=>{
+        const d=rings.map(insetRing).join('');
+        if(/^M/.test(d)) s+='<path class="inset-isle" d="'+d+'"/>';
+      });
+    }
+  });
+  const NINE=[[[109.518,16.36],[109.723,16.056],[109.878,15.767],[109.965,15.526],[109.985,15.336]],[[110.483,12.431],[110.482,12.086],[110.451,11.864],[110.257,11.394]],[[108.339,7.267],[108.307,6.728],[108.356,6.113]],[[111.941,3.554],[112.402,3.646],[112.921,3.845]],[[115.691,7.29],[116.41,8.138]],[[118.635,11.081],[118.856,11.458],[119.101,12.063],[119.122,12.136]],[[119.608,18.143],[119.911,18.772],[120.119,19.118]],[[121.406,20.8],[122.122,21.716]],[[122.803,23.666],[123.005,24.749]],[[119.06,15.0],[119.06,16.05]]];
+  NINE.forEach(seg=>{
+    const d=seg.map((p,i)=>(i?'L':'M')+ix(p[0]).toFixed(1)+','+iy(p[1]).toFixed(1)).join('');
+    s+='<path class="inset-dash" d="'+d+'"/>';
+  });
+  s+='<text class="inset-title" x="'+(IX+10)+'" y="'+(IY+17)+'">南海诸岛</text>';
+  s+='</g>';
+  svg.innerHTML=s;
+  loadEl.style.display='none';
+  svg.querySelectorAll('path.prov').forEach(p=>{
+    const n=p.dataset.nm; if(!n)return;
+    p.addEventListener('mouseenter',()=>{p.classList.add('hl');showProvince(n)});
+    p.addEventListener('mouseleave',()=>p.classList.remove('hl'));
+    p.addEventListener('click',()=>showProvince(n));
+  });
+})();
+
+const foodList=document.getElementById('foodList');
+function showProvince(name){
+  const items=FOODS[name]||[];
+  document.getElementById('panelTitle').textContent='📍 '+name+' · '+items.length+' 项非遗面食';
+  document.getElementById('panelHint').textContent='以下技艺均入选“传统面食制作技艺”（Ⅷ-160）名录，点击可看守护故事';
+  foodList.innerHTML=items.map(f=>
+    '<div class="food-item" data-name="'+f.name+'"><img src="'+f.img+'" alt="'+f.name+'"><div><h4>'+f.name+'</h4><span class="tag">'+f.tag+'</span><p>'+f.desc+'</p></div></div>').join('');
+  foodList.querySelectorAll('.food-item').forEach(el=>
+    el.addEventListener('click',()=>{const it=findFood(el.dataset.name); if(it)openModal(it,'map')}));
+}
+function findFood(n){for(const k in FOODS){const f=FOODS[k].find(x=>x.name===n);if(f)return f}return null}
+
+/* ===== 3D 倾斜 ===== */
+const mapCard=document.getElementById('mapCard'),foodPanel=document.getElementById('foodPanel');
+mapCard.addEventListener('mousemove',e=>{const r=mapCard.getBoundingClientRect();
+  mapCard.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*12+'deg) rotateX('+(-(e.clientY-r.top)/r.height+.5)*12+'deg)'});
+mapCard.addEventListener('mouseleave',()=>mapCard.style.transform='');
+
+/* ===== 手绘食物底图饼图（切块按比例分离立体） ===== */
+const CRUST=['#e2703a','#f2b441','#c44536','#e8a25e','#a5673f','#d98c3a','#8a6a4a','#f4d06f','#b5713f'];
+const PIE_IMG={
+  prov:'assets/pie/p1.png',
+  batch:'assets/pie/b5.png',
+  type:'assets/pie/p3.png'
+};
+function drawPie(svgId,data,imgUrl,zoom){
+  const svg=document.getElementById(svgId),cx=190,cy=160,r=96,R=r+16,off=7,pad=0.04,z=zoom||1;
+  const total=data.reduce((a,b)=>a+b[1],0);
+  let a0=-Math.PI/2;
+  let s='<defs>'
+    +'<clipPath id="clip'+svgId+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'"/></clipPath>'
+    +'<filter id="sh'+svgId+'" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#6a4218" flood-opacity=".35"/></filter>'
+    +'</defs>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#f3ead9" stroke="#a5673f" stroke-width="3"/>';
+  data.forEach((d,i)=>{
+    const a1=a0+d[1]/total*Math.PI*2,mid=(a0+a1)/2,pct=(d[1]/total*100);
+    const aa=a0+pad,ab=Math.max(a0+pad,a1-pad);
+    const ox=Math.cos(mid)*off,oy=Math.sin(mid)*off;
+    const x0=cx+Math.cos(aa)*r,y0=cy+Math.sin(aa)*r,x1=cx+Math.cos(ab)*r,y1=cy+Math.sin(ab)*r;
+    const large=(ab-aa)>Math.PI?1:0;
+    const path='M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+r+','+r+' 0 '+large+' 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z';
+    const cid='seg'+svgId+i;
+    s+='<clipPath id="'+cid+'"><path d="'+path+'"/></clipPath>';
+    s+='<g class="pie-seg" filter="url(#sh'+svgId+')" data-ox="'+ox.toFixed(1)+'" data-oy="'+oy.toFixed(1)+'">';
+    s+='<g clip-path="url(#'+cid+')"><image href="'+imgUrl+'" x="'+(cx-R)+'" y="'+(cy-R)+'" width="'+(2*R)+'" height="'+(2*R)+'" preserveAspectRatio="xMidYMid slice" transform="translate('+cx+' '+cy+') scale('+z+') translate('+(-cx)+' '+(-cy)+')"/></g>';
+    s+='<path class="seg-tint" d="'+path+'" fill="'+CRUST[i%9]+'" fill-opacity=".16" stroke="#fff" stroke-width="2"/>';
+    s+='</g>';
+    const side=Math.cos(mid)>=0?1:-1;
+    const bx=cx+ox+Math.cos(mid)*(r+6),by=cy+oy+Math.sin(mid)*(r+6);
+    const lx=cx+Math.cos(mid)*(r+34),ly=cy+Math.sin(mid)*(r+34);
+    const tx=lx+side*6,anchor=side>0?'start':'end';
+    s+='<line x1="'+bx.toFixed(1)+'" y1="'+by.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="#a5673f" stroke-width="1.2"/>';
+    s+='<text x="'+tx.toFixed(1)+'" y="'+(ly-3).toFixed(1)+'" font-size="12" font-weight="700" fill="#6a4218" text-anchor="'+anchor+'">'+d[0]+'</text>';
+    s+='<text x="'+tx.toFixed(1)+'" y="'+(ly+13).toFixed(1)+'" font-size="11" fill="#8a6a4a" text-anchor="'+anchor+'">'+pct.toFixed(pct%1?1:0)+'%</text>';
+    a0=a1;
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll('.pie-seg').forEach(g=>{
+    const ox=+g.dataset.ox,oy=+g.dataset.oy;
+    const base='translate('+ox+'px,'+oy+'px)';
+    const big='translate('+ox+'px,'+oy+'px) translate('+cx+'px,'+cy+'px) scale(1.09) translate('+(-cx)+'px,'+(-cy)+'px)';
+    g.style.transform=base;
+    g.addEventListener('mouseenter',()=>{g.style.transform=big;g.classList.add('on');});
+    g.addEventListener('mouseleave',()=>{g.style.transform=base;g.classList.remove('on');});
+  });
+}
+drawPie('pieProv',[['山西',4],['浙江',2],['陕西',2],['新疆',2],['天津',2],['吉林',1],['上海',1],['甘肃',1],['宁夏',1]],PIE_IMG.prov);
+drawPie('pieBatch',[['2008二批',2],['2011三批',2],['2014四批',2],['2021五批',10]],PIE_IMG.batch,1.22);
+drawPie('pieType',[['面条类',4],['蒸包馅类',3],['烤饼烙饼类',5],['麻花煎炸类',2],['泡馍糕点',2]],PIE_IMG.type);
+
+/* ===== 时间线：四阶段弧形滑轨，手动点选切换 ===== */
+const tlWrap=document.getElementById('tlWrap');
+const railViewport=document.getElementById('railViewport');
+const railNodes=document.getElementById('railNodes');
+const railArc=document.getElementById('railArc');
+const arcBase=document.getElementById('arcBase');
+const arcProgress=document.getElementById('arcProgress');
+const railCaption=document.getElementById('railCaption');
+const capInner=document.getElementById('capInner');
+const capText=document.getElementById('capText');
+const railCount=document.getElementById('railCount');
+const railPrev=document.getElementById('railPrev');
+const railNext=document.getElementById('railNext');
+let currentEra='origin',currentIndex=0,capTimer=null;
+
+/* 弧形轨迹：中间略高、两端略低的柔和弧线 */
+function arcY(x,W,H){
+  const t=Math.max(-1,Math.min(1,(x/W-0.5)*2));
+  return H*0.46 - 34*(1-t*t);
+}
+function arcPath(W,H,xEnd){
+  let d='';
+  const step=W/40;
+  for(let x=W*0.10;x<=Math.min(W*0.90,xEnd)+0.5;x+=step){
+    d+=(d?' L':'M')+x.toFixed(1)+','+arcY(x,W,H).toFixed(1);
+  }
+  return d;
+}
+function renderCaption(item,animate){
+  clearTimeout(capTimer);
+  const fill=()=>{
+    capText.textContent=item[2];
+    capInner.classList.remove('entering','leaving');
+    capInner.classList.add('show');
+  };
+  if(!animate){fill();return;}
+  capInner.classList.remove('show');
+  capInner.classList.add('leaving');
+  capTimer=setTimeout(()=>{
+    capInner.classList.remove('leaving');
+    capInner.classList.add('entering');
+    capText.textContent=item[2];
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      capInner.classList.remove('entering');
+      capInner.classList.add('show');
+    }));
+  },300);
+}
+function updateRail(animateCaption=true){
+  const data=ERAS[currentEra];
+  const total=data.length;
+  const W=railViewport.offsetWidth,H=railViewport.offsetHeight;
+  railArc.setAttribute('viewBox','0 0 '+W+' '+H);
+  arcBase.setAttribute('d',arcPath(W,H,W*0.90));
+  const slotW=W/3.2;
+  railNodes.querySelectorAll('.rail-node').forEach((node,i)=>{
+    const x=W/2+(i-currentIndex)*slotW;
+    node.style.left=x+'px';
+    node.style.top=arcY(x,W,H)+'px';
+    const off=x<-70||x>W+70;
+    node.classList.toggle('off',off);
+    node.classList.toggle('active',i===currentIndex);
+    node.classList.toggle('dim',!off&&i!==currentIndex);
+  });
+  const cx=W/2;
+  arcProgress.setAttribute('d',arcPath(W,H,cx));
+  railCount.textContent=(currentIndex+1)+' / '+total;
+  railPrev.disabled=currentIndex===0;
+  railNext.disabled=currentIndex===total-1;
+  renderCaption(data[currentIndex],animateCaption);
+}
+function renderEra(key){
+  currentEra=key;
+  currentIndex=0;
+  const data=ERAS[key];
+  railNodes.innerHTML=data.map((t,i)=>
+    '<button class="rail-node" type="button" data-index="'+i+'" aria-label="'+t[0]+' '+t[1]+'">'+
+      '<span class="node-year">'+t[0]+'</span>'+
+      '<span class="node-title">'+t[1]+'</span>'+
+    '</button>').join('');
+  railNodes.querySelectorAll('.rail-node').forEach(node=>{
+    node.addEventListener('click',()=>{
+      const next=Number(node.dataset.index);
+      if(next===currentIndex)return;
+      currentIndex=next;
+      updateRail(true);
+    });
+  });
+  updateRail(false);
+}
+function moveRail(step){
+  const total=ERAS[currentEra].length;
+  const next=Math.max(0,Math.min(total-1,currentIndex+step));
+  if(next===currentIndex)return;
+  currentIndex=next;
+  updateRail(true);
+}
+railPrev.addEventListener('click',()=>moveRail(-1));
+railNext.addEventListener('click',()=>moveRail(1));
+document.addEventListener('keydown',e=>{
+  const sec=document.getElementById('sec-history');
+  const rect=sec.getBoundingClientRect();
+  const inView=rect.top<window.innerHeight && rect.bottom>0;
+  if(!inView)return;
+  if(e.key==='ArrowLeft')moveRail(-1);
+  if(e.key==='ArrowRight')moveRail(1);
+});
+document.querySelectorAll('.era-btn').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('active'))return;
+  document.querySelectorAll('.era-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  tlWrap.classList.add('fading');
+  setTimeout(()=>{renderEra(b.dataset.era);tlWrap.classList.remove('fading')},360);
+}));
+let resizeTimer=null;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>updateRail(false),120)});
+renderEra('origin');
+
+/* ===== 扩散流变：完整路径列表 + 扩散半径阶梯图 ===== */
+document.getElementById('flowChips').innerHTML=Object.keys(FOODS).map(k=>
+  FOODS[k].map(f=>'<span class="flow-chip"><b>'+f.name+'</b> '+f.spread+'</span>').join('')).join('');
+
+(function(){
+  const chartEl=document.getElementById('radiusChart');
+  const detailEl=document.getElementById('radiusDetail');
+  const allFoods=Object.keys(FOODS).flatMap(k=>FOODS[k]);
+
+  /* 把“产地 → 目的地”文本拆成结构化节点；括号、冒号、加号后的补充说明不进入节点名，完整原文仍保留在提示与详情中 */
+  function parseRoute(f){
+    const raw=f.spread.replace(/<[^>]+>/g,'');
+    const segs=raw.split('→').map(s=>s.trim()).filter(Boolean);
+    const origin=segs[0]||'未知产地';
+    const dests=[];
+    segs.slice(1).forEach(seg=>{
+      const notes=[];
+      let locationPart=seg.replace(/[（(]([^）)]*)[）)]/g,(m,n)=>{notes.push(n);return '';});
+      let extra=notes.join('；');
+      const colonM=locationPart.match(/^([^：:]{2,12})[：:](.+)$/);
+      if(colonM){extra=(extra?extra+'；':'')+colonM[1];locationPart=colonM[2];}
+      const plusM=locationPart.split('+');
+      if(plusM.length>1){extra=(extra?extra+'；':'')+plusM.slice(1).join('+');locationPart=plusM[0];}
+      locationPart.split(/[·、]/).forEach(piece=>{
+        const name=piece.trim();
+        if(name)dests.push({name,note:extra});
+      });
+    });
+    return {origin,dests};
+  }
+
+  /* 仅用于可定位城市的“代表性坐标直线距离”估算；聚合区域和渠道不赋予虚构里程。 */
+  const GEO={
+    '太原':[37.87,112.55],'晋中':[37.69,112.75],'晋北':[40.08,113.30],
+    '稷山':[35.61,110.99],'晋南':[35.61,110.99],'太谷':[37.42,112.55],
+    '天津':[39.08,117.20],'雄安新区':[39.04,115.95],
+    '梨树':[43.30,124.33],'四平':[43.17,124.35],'沈阳':[41.80,123.43],
+    '南翔镇':[31.30,121.32],'城隍庙':[31.22,121.49],'上海':[31.23,121.47],
+    '衢州':[28.97,118.86],'金华':[29.08,119.65],'杭州':[30.27,120.15],'宁波':[29.87,121.55],
+    '缙云':[28.65,120.08],'西安':[34.34,108.94],'西安回坊':[34.27,108.94],
+    '兰州':[36.06,103.83],'中宁':[37.49,105.68],
+    '新疆14地州':[43.83,87.62],'塔城':[46.75,82.98],'乌鲁木齐':[43.83,87.62],
+    '北京':[39.90,116.40],'包头':[40.66,109.83],'张家口':[40.82,114.88],'呼和浩特':[40.84,111.75],
+    '石家庄':[38.04,114.51],'保定':[38.87,115.46],'定州':[38.42,115.00],
+    '香港':[22.32,114.17],'台湾':[25.03,121.56],
+    '陕西':[34.34,108.94],'宁夏':[38.48,106.28],'青海':[36.62,101.78],
+    '法国':[48.86,2.35],'日本':[35.68,139.69],'菲律宾':[14.60,120.98],
+    '新加坡':[1.35,103.82],'马德里':[40.42,-3.70],'圣保罗':[-23.55,-46.63],
+    '缅甸':[19.76,96.08],'印尼':[-6.21,106.85],'恰克图':[50.35,106.45]
+  };
+
+  function haversine(a,b){
+    const R=6371, rad=d=>d*Math.PI/180;
+    const dLat=rad(b[0]-a[0]), dLon=rad(b[1]-a[1]);
+    const h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return Math.round(2*R*Math.asin(Math.sqrt(h)));
+  }
+  function findCoord(text){
+    if(GEO[text])return GEO[text];
+    const keys=Object.keys(GEO).sort((a,b)=>b.length-a.length);
+    for(let i=0;i<keys.length;i++){
+      if(text.indexOf(keys[i])>=0)return GEO[keys[i]];
+    }
+    return null;
+  }
+  function coordDistance(origin,dest){
+    const o=findCoord(origin), d=findCoord(dest);
+    if(!o||!d)return null;
+    return haversine(o,d);
+  }
+
+  const TIERS=[
+    {name:'本地/省内',range:'≤300 km',color:'#e2703a'},
+    {name:'邻省/区域',range:'300–1000 km',color:'#f2b441'},
+    {name:'跨省/全国',range:'>1000 km 或聚合网络',color:'#c44536'},
+    {name:'海外/跨境',range:'境外目的地',color:'#2f7d78'}
+  ];
+
+  function classify(origin,dest){
+    const name=dest.name;
+    const km=coordDistance(origin,name);
+    if(/法国|日本|菲律宾|新加坡|马德里|圣保罗|缅甸|印尼|东南亚|恰克图|海外|欧洲|美洲/.test(name)){
+      return {
+        tier:3,km:km,scope:'海外/跨境',
+        detail:km?('代表性坐标直线约 '+km+' km；属于境外/跨境传播'):'文本未给出可定位的单一城市坐标，按海外/跨境归类'
+      };
+    }
+    if(/全国|多省市|23省|826|8\.5万|307家|百店|加盟|示范店|门店|世博会|电商|直营|速冻|渠道|规模|学员/.test(name)){
+      return {tier:2,km:null,scope:'全国/渠道网络',detail:'聚合范围、门店或渠道信息，不按单一终点计算里程'};
+    }
+    if(/东北|华北|华东|华南|华中|西北|西南|京津|京津冀|区域/.test(name)){
+      return {tier:2,km:null,scope:'跨省区域网络',detail:'区域名称覆盖多个城市，不按单一终点计算里程'};
+    }
+    if(km!==null){
+      if(km<=300)return {tier:0,km:km,scope:'本地/省内',detail:'代表性坐标直线约 '+km+' km'};
+      if(km<=1000)return {tier:1,km:km,scope:'邻省/区域',detail:'代表性坐标直线约 '+km+' km'};
+      return {tier:2,km:km,scope:'跨省远途',detail:'代表性坐标直线约 '+km+' km'};
+    }
+    return {tier:1,km:null,scope:'区域传播',detail:'缺少可核验坐标，按文本范围归入区域层'};
+  }
+
+  const records=[];
+  const foodIndex={};
+  allFoods.forEach((f,i)=>{
+    foodIndex[f.name]=i;
+    const r=parseRoute(f);
+    r.dests.forEach(d=>{
+      const c=classify(r.origin,d);
+      records.push({food:f,origin:r.origin,dest:d.name,note:d.note,tier:c.tier,km:c.km,scope:c.scope,detail:c.detail});
+    });
+  });
+
+
+  if(typeof echarts==='undefined'||!chartEl){
+    if(chartEl)chartEl.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#8a6a4a;font-size:15px;line-height:1.8">扩散半径图组件加载失败，可展开下方“查看全部 16 条完整流变路径”继续阅读。</div>';
+    return;
+  }
+
+  const foodNames=allFoods.map(f=>f.name);
+  const SOURCE_X=-0.42;
+  const tierGroupCount={};
+  const tierGroupIndex={};
+  records.forEach(r=>{
+    const key=r.food.name+'|'+r.tier;
+    tierGroupCount[key]=(tierGroupCount[key]||0)+1;
+  });
+  const chartData=records.map(r=>{
+    const fi=foodIndex[r.food.name];
+    const key=r.food.name+'|'+r.tier;
+    const idx=(tierGroupIndex[key]=(tierGroupIndex[key]||0)+1);
+    const count=tierGroupCount[key];
+    const gap=Math.min(.46,.92/Math.max(1,count-1));
+    const yOffset=count===1?0:(idx-(count+1)/2)*gap;
+    return {fi:fi,value:[r.tier,fi+yOffset],record:r,groupCount:count,groupIndex:idx};
+  });
+
+  const chart=echarts.init(chartEl);
+  let currentTrajData=[];
+  let animRaf=0;
+  function hashSeed(text){
+    let h=7;
+    for(let i=0;i<text.length;i++)h=(h*31+text.charCodeAt(i))%1000003;
+    return h;
+  }
+  function cubicPoint(p0,p1,p2,p3,t){
+    const u=1-t;
+    return [
+      u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],
+      u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]
+    ];
+  }
+  function easeInOutCubic(t){
+    return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  }
+  function trajectoryDataFor(data){
+    const mob=window.innerWidth<760;
+    return data.map((d,i)=>{
+      const source=[SOURCE_X,d.fi];
+      const target=d.value.slice();
+      const seed=hashSeed(d.record.food.name+d.record.dest+d.record.origin);
+      const dx=target[0]-source[0];
+      const cy=(source[1]+target[1])/2;
+      const topLimit=-.68;
+      const bottomLimit=foodNames.length-1+.68;
+      const dir1=seed%2?1:-1;
+      const dir2=seed%4===0?dir1:-dir1;
+      const room1=dir1>0?bottomLimit-cy:cy-topLimit;
+      const room2=dir2>0?bottomLimit-cy:cy-topLimit;
+      const spanScale=Math.max(.55,Math.min(1,dx/2.4));
+      const amp1=Math.min((mob?.9:1.58)*spanScale,Math.max(.12,room1*.94));
+      const amp2=Math.min((mob?.8:1.38)*spanScale,Math.max(.10,room2*.9));
+      const x1=.16+.18*((seed>>3)%10)/10;
+      const x2=.66+.18*((seed>>5)%10)/10;
+      const clampY=y=>Math.max(topLimit,Math.min(bottomLimit,y));
+      const c1=[source[0]+dx*x1,clampY(cy+dir1*amp1)];
+      const c2=[source[0]+dx*x2,clampY(cy+dir2*amp2)];
+      return {
+        ...d,
+        source,target,c1,c2,
+        delay:i*55,
+        duration:950,
+        progress:0,
+        currentPoint:source.slice()
+      };
+    });
+  }
+  function scatterDataFor(items){
+    const mob=window.innerWidth<760;
+    return items.map(item=>{
+      const p=easeInOutCubic(item.progress||0);
+      const arrived=item.progress>=1;
+      const groupScale=item.groupCount===1?1:Math.max(.62,1.12-(item.groupCount-1)*.12);
+      const baseSize=(mob?12:15)*groupScale;
+      return {
+        ...item,
+        value:item.target,
+        silent:!arrived,
+        symbolSize:baseSize*(.55+.45*p),
+        itemStyle:{opacity:arrived?.94:0}
+      };
+    });
+  }
+  function buildOption(data){
+    const mob=window.innerWidth<760;
+    currentTrajData=trajectoryDataFor(data);
+    const trajData=currentTrajData;
+    const scatterData=scatterDataFor(currentTrajData);
+    return {
+      animation:false,
+      tooltip:{
+        trigger:'item',
+        confine:true,
+        backgroundColor:'#fffdf7',
+        borderColor:'#f0d9b5',
+        textStyle:{color:'#4a2c17',fontFamily:'Noto Serif SC',fontSize:13},
+        formatter:p=>{
+          const r=p.data.record;
+          if(!r)return '';
+          return '<b style="color:#c44536;font-family:Ma Shan Zheng,cursive;font-size:15px">'+r.food.name+'</b><br>'+
+            '产地：'+r.origin+'<br>目的地：'+r.dest+(r.note?'（'+r.note+'）':'')+'<br>'+
+            '层级：'+r.scope+'<br>'+r.detail+'<br>'+
+            '<span style="color:#a87950">点击圆点查看完整流变路径</span>';
+        }
+      },
+      grid:{left:mob?108:136,right:mob?18:32,top:34,bottom:mob?64:76},
+      xAxis:{
+        type:'value',min:-1,max:4,interval:1,
+        axisTick:{show:false},axisLine:{lineStyle:{color:'#d9b98a'}},splitLine:{show:false},
+        axisLabel:{
+          color:'#7a5230',fontSize:mob?9.5:12,fontFamily:'Noto Serif SC',lineHeight:15,
+          rotate:0,width:mob?68:150,overflow:'break',
+          formatter:value=>{
+            const i=Math.round(value);
+            if(!TIERS[i])return '';
+            return mob?['本地','邻省','跨省','海外'][i]:TIERS[i].name+' · '+TIERS[i].range;
+          }
+        }
+      },
+      yAxis:{
+        type:'value',min:-1,max:foodNames.length,interval:1,inverse:true,
+        axisTick:{show:false},axisLine:{show:false},
+        splitLine:{show:false},
+        axisLabel:{
+          color:'#4a2c17',fontSize:mob?10.5:12,fontFamily:'Noto Serif SC',
+          width:mob?96:122,overflow:'truncate',
+          formatter:value=>foodNames[Math.round(value)]||''
+        }
+      },
+      series:[
+        {
+          type:'custom',
+          silent:true,
+          z:1,
+          data:trajData,
+          renderItem(params,api){
+            const item=currentTrajData[params.dataIndex];
+            const p=item.progress||0;
+            const p0=api.coord(item.source);
+            const p1=api.coord(item.c1);
+            const p2=api.coord(item.c2);
+            const p3=api.coord(item.target);
+            const tierColor=TIERS[item.record.tier].color;
+            const children=[
+              {
+                type:'circle',
+                shape:{cx:p0[0],cy:p0[1],r:mob?3:3.6},
+                style:{fill:tierColor,opacity:.72,stroke:'#fffdf7',lineWidth:1}
+              }
+            ];
+            if(p>0){
+              const steps=Math.max(1,Math.ceil(28*p));
+              let pathData='M '+p0[0]+' '+p0[1];
+              for(let k=1;k<=steps;k++){
+                const pt=cubicPoint(p0,p1,p2,p3,(k/steps)*p);
+                pathData+=' L '+pt[0]+' '+pt[1];
+              }
+              children.push({
+                type:'path',
+                shape:{pathData:pathData},
+                style:{
+                  fill:'transparent',
+                  stroke:{type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[
+                    {offset:0,color:tierColor},{offset:.55,color:tierColor},{offset:1,color:tierColor}
+                  ]},
+                  lineWidth:mob?1.8:2.2,opacity:.42,lineCap:'round',lineJoin:'round'
+                }
+              });
+              if(p<1){
+                const head=cubicPoint(p0,p1,p2,p3,p);
+                children.push({
+                  type:'circle',
+                  shape:{cx:head[0],cy:head[1],r:mob?4.5:5.5},
+                  style:{
+                    fill:'#fff6d8',stroke:tierColor,lineWidth:2,
+                    shadowBlur:12,shadowColor:tierColor
+                  }
+                });
+              }
+            }
+            return {type:'group',children};
+          }
+        },
+        {
+          type:'scatter',
+          z:3,
+          data:scatterData,
+          symbolSize:mob?12:15,
+          itemStyle:{
+            color:p=>TIERS[p.data.record.tier].color,
+            borderColor:'#fffdf7',borderWidth:2,opacity:.94
+          },
+          emphasis:{scale:1.35,itemStyle:{shadowBlur:14,shadowColor:'rgba(196,69,54,.35)'}},
+          markArea:{
+            silent:true,z:0,
+            data:TIERS.map((t,i)=>([
+              {xAxis:i-.5,itemStyle:{color:i%2?'rgba(242,180,65,.09)':'rgba(226,112,58,.055)'}},
+              {xAxis:i+.5}
+            ]))
+          },
+          markLine:{
+            silent:true,symbol:'none',
+            data:[{xAxis:.5},{xAxis:1.5},{xAxis:2.5}],
+            lineStyle:{color:'rgba(180,120,60,.28)',type:'dashed'},
+            label:{show:false}
+          }
+        }
+      ]
+    };
+  }
+  chart.setOption(buildOption(chartData));
+
+  function renderAnimationFrame(){
+    chart.setOption({
+      series:[
+        {data:currentTrajData},
+        {data:scatterDataFor(currentTrajData)}
+      ]
+    });
+  }
+  function startTrajectoryAnimation(){
+    cancelAnimationFrame(animRaf);
+    const start=performance.now();
+    const duration=950;
+    currentTrajData.forEach(item=>{
+      item.progress=0;
+      item.currentPoint=item.source.slice();
+    });
+    const tick=now=>{
+      let active=false;
+      currentTrajData.forEach(item=>{
+        const raw=Math.min(1,Math.max(0,(now-start-item.delay)/duration));
+        item.progress=raw;
+        const eased=easeInOutCubic(raw);
+        item.currentPoint=cubicPoint(item.source,item.c1,item.c2,item.target,eased);
+        if(raw<1)active=true;
+      });
+      renderAnimationFrame();
+      if(active){
+        animRaf=requestAnimationFrame(tick);
+      }else{
+        animRaf=0;
+      }
+    };
+    animRaf=requestAnimationFrame(tick);
+  }
+  startTrajectoryAnimation();
+
+  let activeTier='all';
+  function currentData(){
+    return activeTier==='all'?chartData:chartData.filter(d=>d.record.tier===Number(activeTier));
+  }
+  function applyFilter(){
+    const data=currentData();
+    chart.clear();
+    chart.setOption(buildOption(data));
+    startTrajectoryAnimation();
+  }
+  document.getElementById('radiusFilters').addEventListener('click',e=>{
+    const btn=e.target.closest('.radius-filter');
+    if(!btn)return;
+    document.querySelectorAll('.radius-filter').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    activeTier=btn.dataset.tier;
+    applyFilter();
+  });
+
+  function head(title){
+    return '<div class="sd-head"><span class="sd-title">'+title+'</span><button class="sd-reset" id="sdReset" type="button">重置选择</button></div>';
+  }
+  function defaultDetail(){
+    detailEl.innerHTML=head('点击圆点探索传播半径')+
+      '<p class="sd-empty">横向层级表示距离与范围，纵向为面食名称。悬停圆点可查看目的地、估算距离和口径；点击圆点后，下方列出该面食的完整流变路径与每个节点的分层依据。</p>';
+  }
+  function renderFood(f){
+    const recs=records.filter(r=>r.food===f);
+    detailEl.innerHTML=head(f.name+' · 扩散半径')+
+      '<p class="rd-route">'+f.spread+'</p>'+
+      recs.map(r=>'<button class="sd-food" type="button" data-name="'+f.name+'">'+
+        '<b>'+r.dest+'</b><span><i class="tier-badge t'+r.tier+'">'+r.scope+'</i>'+r.detail+
+        (r.note?'；原文补充：'+r.note:'')+'</span><span class="sd-go">查看用料做法与口味 →</span></button>').join('');
+  }
+  detailEl.addEventListener('click',e=>{
+    if(e.target.closest('#sdReset')){defaultDetail();return;}
+    const btn=e.target.closest('.sd-food');
+    if(btn){
+      const f=findFood(btn.dataset.name);
+      if(f)openModal(f,'map');
+    }
+  });
+  chart.on('click',p=>{
+    const item=currentTrajData[p.dataIndex];
+    if(item&&item.progress<1)return;
+    if(p.data&&p.data.record)renderFood(p.data.record.food);
+  });
+
+  let radiusResize=null;
+  window.addEventListener('resize',()=>{
+    clearTimeout(radiusResize);
+    radiusResize=setTimeout(()=>{
+      const data=activeTier==='all'?chartData:chartData.filter(d=>d.record.tier===Number(activeTier));
+      chart.clear();
+      chart.setOption(buildOption(data));
+      chart.resize();
+      startTrajectoryAnimation();
+    },150);
+  });
+})();
+
+/* ===== 保护气泡 ===== */
+const POS=[[6,8,120],[30,4,105],[56,9,115],[80,5,100],[5,42,110],[88,38,118],[22,38,100],[48,40,125],[70,42,105],[8,72,115],[34,74,105],[60,72,118],[84,70,100],[20,56,95],[73,22,95],[45,62,100]];
+const stage=document.getElementById('bubbleStage');
+const allFoods=Object.keys(FOODS).flatMap(k=>FOODS[k]);
+const bubbles=[];
+allFoods.forEach((f,i)=>{
+  bubbles.push({f,i,amp:4+(i%5)*1.6,fd:7.6+(i%6)*.75,sz:0,r:0,cx:0,cy:0,lp:'0',tp:'0',el:null});
+});
+/* 依据当前视口重新计算尺寸/位置并做碰撞松弛；桌面用设计点位，窄屏用 4×4 网格 */
+function layoutBubbles(){
+  const SW=stage.clientWidth||1200, SH=stage.clientHeight||640;
+  const mob=window.innerWidth<900;
+  const GAP=mob?16:26;                 /* 矩形净距，覆盖双向浮动与吸附余量 */
+  bubbles.forEach((b,i)=>{
+    let sz,cx,cy;
+    if(mob){
+      /* 窄屏改为 4×4 均匀网格，尺寸按列宽收紧，避免相互重叠 */
+      const cols=4,rows=4,c=i%cols,r=Math.floor(i/cols);
+      const cw=SW/cols,ch=SH/rows;
+      const jx=((i*37)%10-5)/100*cw,jy=((i*53)%10-5)/100*ch;
+      sz=Math.round(Math.min(cw,ch)*.66);
+      cx=cw*(c+.5)+jx; cy=ch*(r+.5)+jy;
+      b.amp=3+(i%4)*1.2;
+    }else{
+      const K=1.12;
+      sz=Math.round(POS[i][2]*K);
+      cx=POS[i][0]/100*SW+sz/2;
+      cy=POS[i][1]/100*SH+sz/2;
+      b.amp=4+(i%5)*1.6;
+    }
+    b.sz=sz;b.r=sz/2;b.cx=cx;b.cy=cy;
+  });
+  /* 矩形（AABB）碰撞松弛：沿最小穿透轴推开，保证方形图片/文字在浮动后也不互相压叠 */
+  for(let it=0;it<300;it++){
+    for(let i=0;i<bubbles.length;i++){
+      for(let j=i+1;j<bubbles.length;j++){
+        const a=bubbles[i],b=bubbles[j];
+        const dx=b.cx-a.cx,dy=b.cy-a.cy;
+        const ox=(a.sz+b.sz)/2+GAP-Math.abs(dx);
+        const oy=(a.sz+b.sz)/2+GAP-Math.abs(dy);
+        if(ox>0&&oy>0){
+          if(ox<oy){
+            const ux=dx>=0?1:-1,push=ox/2;
+            a.cx-=ux*push;b.cx+=ux*push;
+          }else{
+            const uy=dy>=0?1:-1,push=oy/2;
+            a.cy-=uy*push;b.cy+=uy*push;
+          }
+        }
+      }
+    }
+    bubbles.forEach(b=>{
+      b.cx=Math.max(b.r+6,Math.min(SW-b.r-6,b.cx));
+      b.cy=Math.max(b.r+6,Math.min(SH-b.r-6,b.cy));
+    });
+  }
+  bubbles.forEach(b=>{
+    b.lp=((b.cx-b.r)/SW*100).toFixed(2);
+    b.tp=((b.cy-b.r)/SH*100).toFixed(2);
+    if(b.el){
+      b.el.style.left=b.lp+'%';b.el.style.top=b.tp+'%';
+      b.el.style.width=b.sz+'px';b.el.style.height=b.sz+'px';
+      b.el.style.setProperty('--dy',b.amp.toFixed(1)+'px');
+      b.el.style.setProperty('--ax','0px');b.el.style.setProperty('--ay','0px');
+    }
+  });
+}
+layoutBubbles();
+bubbles.forEach(b=>{
+  const el=document.createElement('div');b.el=el;
+  el.className='bubble';
+  el.style.cssText='left:'+b.lp+'%;top:'+b.tp+'%;width:'+b.sz+'px;height:'+b.sz+'px;animation-delay:'+(b.i*.25).toFixed(2)+'s;--fd:'+b.fd.toFixed(2)+'s;--dy:'+b.amp.toFixed(1)+'px';
+  el.innerHTML='<div class="bub"><img src="'+b.f.img+'" alt=""><span>'+b.f.name+'</span></div>';
+  el.addEventListener('click',()=>{el.classList.add('seen');openModal(b.f,'protect');updSeen()});
+  stage.appendChild(el);
+});
+/* 视口尺寸/断点变化时重新排布（保留已点亮状态与动画） */
+let __bResize=null;
+window.addEventListener('resize',()=>{clearTimeout(__bResize);__bResize=setTimeout(layoutBubbles,180);});
+/* 鼠标吸附：光标靠近时气泡小幅追随，且沿移动方向逐段裁剪，绝不与邻泡重叠或出界 */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const REACH=.9;                 /* 吸附范围 = 气泡半径 × REACH + 110px */
+  let raf=null,mx=0,my=0,inside=false;
+  function reset(b){b.el.style.setProperty('--ax','0px');b.el.style.setProperty('--ay','0px');}
+  function apply(){
+    raf=null;
+    const sr=stage.getBoundingClientRect();
+    if(!inside||stage.classList.contains('gather')||!sr.width){bubbles.forEach(reset);return;}
+    /* 读取含浮动的真实位置（外层 .bubble 不含内层吸附位移） */
+    const cur=bubbles.map(b=>{const r=b.el.getBoundingClientRect();return{cx:r.left-sr.left+r.width/2,cy:r.top-sr.top+r.height/2,w:r.width};});
+    bubbles.forEach((b,i)=>{
+      const c=cur[i];
+      const dx=mx-c.cx,dy=my-c.cy,d=Math.hypot(dx,dy);
+      const R=c.w*REACH/2+110;
+      if(d>R||d<1){reset(b);return;}
+      const k=Math.min(1,1-d/R);
+      const vx=dx/d*20*k,vy=dy/d*16*k;
+      /* 从满位移逐步回缩，直到移动后不碰邻泡、不出舞台 */
+      let t=1;
+      for(let s=0;s<20;s++){
+        const nx=c.cx+vx*t,ny=c.cy+vy*t;
+        let ok=nx>c.w/2+2&&nx<sr.width-c.w/2-2&&ny>c.w/2+2&&ny<sr.height-c.w/2-2;
+        if(ok){
+          for(let j=0;j<bubbles.length;j++){if(j===i)continue;
+            const o=cur[j];
+            /* 矩形不重叠（含 6px 安全间隙），而非仅圆心距 */
+            if(Math.abs(nx-o.cx)<(c.w+o.w)/2+6&&Math.abs(ny-o.cy)<(c.w+o.w)/2+6){ok=false;break;}
+          }
+        }
+        if(ok)break;
+        t-=1/20;
+      }
+      b.el.style.setProperty('--ax',(vx*t).toFixed(1)+'px');
+      b.el.style.setProperty('--ay',(vy*t).toFixed(1)+'px');
+    });
+  }
+  function tick(){ if(!raf) raf=requestAnimationFrame(apply); }
+  stage.addEventListener('mousemove',e=>{
+    const sr=stage.getBoundingClientRect();
+    mx=e.clientX-sr.left; my=e.clientY-sr.top; inside=true; tick();
+  });
+  stage.addEventListener('mouseleave',()=>{inside=false;tick();});
+  stage.addEventListener('touchstart',()=>{inside=false;tick();},{passive:true});
+})();
+function updSeen(){document.getElementById('seenHint').textContent='已点亮 '+stage.querySelectorAll('.bubble.seen').length+' / 16 个守护故事'}
+const modal=document.getElementById('modal');
+function openModal(f,mode){
+  document.getElementById('mImg').src=f.img;
+  document.getElementById('mName').textContent=f.name;
+  document.getElementById('mTag').textContent=f.tag;
+  if(mode==='protect'){
+    document.getElementById('mText').innerHTML='<b>🛡️ 守护故事：</b>'+f.protect;
+  }else{
+    document.getElementById('mText').innerHTML='<b>🥣 用料做法：</b>'+f.ingredient+'<br><br><b>😋 口味：</b>'+f.taste;
+  }
+  modal.classList.add('open');
+}
+document.getElementById('modalX').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+
+/* ===== 汇聚转场 ===== */
+document.getElementById('gatherBtn').addEventListener('click',()=>{
+  const sr=stage.getBoundingClientRect();
+  stage.querySelectorAll('.bubble').forEach(b=>{
+    b.style.setProperty('--ax','0px');
+    b.style.setProperty('--ay','0px');
+    const br=b.getBoundingClientRect();
+    b.style.setProperty('--gx',(sr.width/2-(br.left-sr.left)-br.width/2)+'px');
+    b.style.setProperty('--gy',(sr.height/2-(br.top-sr.top)-br.height/2)+'px');
+  });
+  stage.classList.add('gather');
+  document.getElementById('gatherBtn').style.display='none';
+  document.getElementById('seenHint').style.display='none';
+  setTimeout(()=>document.getElementById('finale').classList.add('on'),1400);
+});
+
+/* ===== 传承者语句 · 五行错落下滑 / 粒子消散 / 三选项门控 ===== */
+(function(){
+  const journey=document.getElementById('quoteJourney');
+  const lines=[...journey.querySelectorAll('.qj-line')];
+  const linesBox=document.getElementById('qjLines');
+  const dust=document.getElementById('qjDust');
+  const choice=document.getElementById('qjChoice');
+  const tip=document.getElementById('qcTip');
+  const gate=document.getElementById('bubbleGate');
+  const btns=[...document.querySelectorAll('.qc-btn')];
+  const dotsBox=document.getElementById('qjDots');
+  const sticky=journey.querySelector('.qj-sticky');
+  const LINES_END=.66;                       /* 走到这里解锁三选项 */
+  const START=[0,.12,.24,.36,.47];           /* 每行开始淡入的进度 */
+  const END=[.27,.39,.51,.62,.66];           /* 每行粒子消散的进度 */
+  let completed=false;
+  const state=lines.map(()=>'');
+
+  /* 复制一组语句，实现无缝循环滚动 */
+  lines.forEach(line=>{
+    const track=line.querySelector('.qj-track');
+    const group=track.querySelector('.qj-group');
+    const clone=group.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    track.appendChild(clone);
+  });
+  /* 五行指示点 */
+  lines.forEach((_,i)=>{
+    const d=document.createElement('i');
+    if(i===0)d.className='on';
+    dotsBox.appendChild(d);
+  });
+  const dots=[...dotsBox.children];
+
+  /* 五行在画面里逐行往下错开，彼此留白 */
+  function layout(){
+    const H=linesBox.clientHeight||1,W=window.innerWidth,mob=W<680;
+    const base=H*(mob?.035:.035), step=H*(mob?.14:.135);
+    lines.forEach((l,i)=>{ l.style.top=(base+i*step)+'px'; });
+  }
+  layout();
+
+  /* 粒子消散 */
+  let dustTimer=null;
+  function spawnDust(line){
+    const lr=linesBox.getBoundingClientRect();
+    const r=line.getBoundingClientRect();
+    const x0=r.left-lr.left, w=Math.max(r.width,260);
+    const y0=r.top-lr.top+Math.min(r.height*.55,46);
+    for(let k=0;k<54;k++){
+      const p=document.createElement('i');
+      p.className='qj-p';
+      const sz=2.2+Math.random()*4.2;
+      p.style.width=sz+'px';
+      p.style.height=sz+'px';
+      p.style.left=(x0+Math.random()*w).toFixed(1)+'px';
+      p.style.top=(y0+(Math.random()-.5)*Math.min(r.height,44)).toFixed(1)+'px';
+      p.style.setProperty('--dx',((Math.random()-.5)*180).toFixed(0)+'px');
+      p.style.setProperty('--dy',(-50-Math.random()*150).toFixed(0)+'px');
+      p.style.setProperty('--pl',(1.15+Math.random()*.95).toFixed(2)+'s');
+      p.style.animationDelay=(Math.random()*.45).toFixed(2)+'s';
+      dust.appendChild(p);
+      setTimeout(()=>p.remove(),2800);
+    }
+  }
+
+  function update(){
+    const rect=journey.getBoundingClientRect();
+    const total=journey.offsetHeight-window.innerHeight;
+    let p=total>0?(-rect.top)/total:0;
+    p=Math.max(0,Math.min(1,p));
+    const inChoice=p>=LINES_END-0.0006;
+    const choiceShown=inChoice&&!completed;
+    choice.classList.toggle('show',choiceShown);
+    let idx=0;
+    lines.forEach((el,i)=>{
+      let st;
+      if(inChoice) st='past';
+      else if(p<START[i]) st='future';
+      else if(p<END[i]) st='active';
+      else st='past';
+      if(st==='active') idx=i;
+      if(st!==state[i]){
+        el.classList.toggle('active',st==='active');
+        el.classList.toggle('past',st==='past');
+        el.classList.toggle('future',st==='future');
+        if(st==='past'&&state[i]==='active') spawnDust(el);
+        state[i]=st;
+      }
+    });
+    dots.forEach((d,i)=>d.classList.toggle('on',!inChoice&&i===idx));
+    dotsBox.style.opacity=inChoice?'0':'1';
+    sticky.classList.toggle('choice-on',choiceShown);
+    /* 三件小事未选完时，停在选择环节，不让用户直接滑过 */
+    if(inChoice&&!completed){
+      const absTop=rect.top+window.scrollY;
+      const maxY=absTop+LINES_END*total;
+      if(window.scrollY>maxY){
+        const html=document.documentElement;
+        const prev=html.style.scrollBehavior;
+        html.style.scrollBehavior='auto';
+        window.scrollTo(0,Math.ceil(maxY));
+        html.style.scrollBehavior=prev;
+      }
+    }
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',()=>{layout();update();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();update();});
+  update();
+
+  btns.forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(completed)return;
+      b.classList.add('sel');
+      const n=btns.filter(x=>x.classList.contains('sel')).length;
+      if(n<3){
+        tip.textContent='已选择 '+n+' / 3 件小事，继续点亮其余选项';
+      }else{
+        completed=true;
+        tip.textContent='三件小事都记下了，守护故事正在缓缓展开……';
+        tip.classList.add('done');
+        setTimeout(()=>{
+          choice.classList.remove('show');
+          gate.classList.add('revealed');
+          setTimeout(()=>{
+            gate.scrollIntoView({behavior:'smooth',block:'start'});
+          },850);
+        },1700);
+      }
+    });
+  });
+})();
+
+/* ===== 开头三段式 · 门控锁步：手机提醒 → 面食球体 → 数据开头 ===== */
+const stageNews=document.getElementById('stage-news'),
+      stageCar=document.getElementById('stage-carousel'),
+      stageHero=document.getElementById('hero'),
+      newsNotif=document.getElementById('newsNotif'),
+      newsDetail=document.getElementById('newsDetail'),
+      next1=document.getElementById('next1'),
+      next2=document.getElementById('next2');
+
+let current='news',busy=false;
+const unlocked={news:false,carousel:false,hero:false};
+
+/* 阶段一：点击通知展开简介，才解锁下一步 */
+newsNotif.addEventListener('click',()=>{
+  newsDetail.classList.add('open');
+  unlocked.news=true;
+  next1.classList.add('ready');
+});
+
+/* 阶段二：面食图片网格球体 → 散开 → 汇聚成“碳水” */
+const sphereStage=document.getElementById('sphereStage'),
+      sphere=document.getElementById('sphere'),
+      sphereHint=document.getElementById('sphereHint');
+const sphereFoods=[
+  {name:'龙须拉面和刀削面',img:'assets/img/n01.jpg'},
+  {name:'抿尖面和猫耳朵',img:'assets/img/n02.jpg'},
+  {name:'狗不理包子',img:'assets/img/n03.jpg'},
+  {name:'稷山传统面点',img:'assets/img/n04.jpg'},
+  {name:'桂发祥十八街麻花',img:'assets/img/n05.jpg'},
+  {name:'南翔小笼馒头',img:'assets/img/n06.jpg'},
+  {name:'邵永丰麻饼',img:'assets/img/n07.jpg'},
+  {name:'李连贵熏肉大饼',img:'assets/img/n08.jpg'},
+  {name:'太谷饼',img:'assets/img/n09.jpg'},
+  {name:'缙云烧饼',img:'assets/img/n10.jpg'},
+  {name:'老孙家羊肉泡馍',img:'assets/img/n11.jpg'},
+  {name:'西安贾三灌汤包子',img:'assets/img/n12.jpg'},
+  {name:'兰州牛肉面',img:'assets/img/n13.jpg'},
+  {name:'中宁蒿子面',img:'assets/img/n14.jpg'},
+  {name:'馕',img:'assets/img/n15.jpg'},
+  {name:'塔塔尔族传统糕点',img:'assets/img/n16.jpg'}
+];
+const SPHERE_ROWS=15,SPHERE_COLS=20,THMAX=46,PHMAX=43;
+const RAD=Math.PI/180;
+let particles=[],sphereR=300,tileSize=44,tiltX=0,tiltY=0,zoom=1,zoomBase=1,elapsed=0,projCX=1,projSX=0,projCY=1,projSY=0;
+/* 进入环节时的基准放大值：让整片图片墙铺满屏幕、四沿自然渐隐，用户在此基础上再缩放 */
+const ZOOM_MIN=.72,ZOOM_MAX=2.05;
+let sphereState='idle',anim=null,rafSphere=0,lastSphereTs=0,textReady=false,formed=false;
+const pointers=new Map();
+let dragStart=null,moved=false,pinchStart=0,pinchZoom=1;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const sphereRand=mulberry32(20261223);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const easeInOutSine=t=>-(Math.cos(Math.PI*t)-1)/2;
+const easeOutCubic=t=>1-Math.pow(1-t,3);
+const easeInOutCubic=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+function buildSphere(){
+  if(particles.length)return;
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<SPHERE_ROWS*SPHERE_COLS;i++){
+    const row=Math.floor(i/SPHERE_COLS),col=i%SPHERE_COLS;
+    const uu=(col/(SPHERE_COLS-1))*2-1;
+    const vv=(row/(SPHERE_ROWS-1))*2-1;
+    const th=uu*THMAX*RAD,ph=vv*PHMAX*RAD;
+    const food=sphereFoods[i%sphereFoods.length];
+    const el=document.createElement('div');
+    el.className='sphere-tile';
+    el.innerHTML='<img src="'+food.img+'" alt="'+food.name+'" loading="eager"><span class="tile-label">'+food.name+'</span>';
+    particles.push({
+      el,
+      u:{x:Math.cos(ph)*Math.sin(th),y:-Math.sin(ph)*.78,z:Math.cos(ph)*Math.cos(th)},
+      sphere:{x:0,y:0,scale:1,op:1,z:0},
+      scatter:{x:0,y:0,scale:1,op:1,z:0},
+      text:{x:0,y:0,scale:1,op:1,z:0},
+      push:.98+sphereRand()*.42,
+      jx:(sphereRand()-.5)*70,jy:(sphereRand()-.5)*70,
+      jscale:.9+sphereRand()*.35,
+      delay:sphereRand()*.15
+    });
+    frag.appendChild(el);
+  }
+  sphere.appendChild(frag);
+  layoutSphere();
+}
+function applyState(p,st){
+  p.el.style.transform='translate3d('+st.x.toFixed(2)+'px,'+st.y.toFixed(2)+'px,0) scale('+st.scale.toFixed(3)+')';
+  p.el.style.opacity=st.op.toFixed(3);
+  p.el.style.zIndex=st.z;
+}
+function lerpState(a,b,q){
+  return {x:lerp(a.x,b.x,q),y:lerp(a.y,b.y,q),scale:lerp(a.scale,b.scale,q),op:lerp(a.op,b.op,q),z:Math.round(lerp(a.z,b.z,q))};
+}
+/* 正交投影：图片铺陈在凸起的弧形巨幕上，只做位置/等比缩放/透明度，绝不压缩某一维度，也不倾斜 */
+const smoothstep=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+function projectDome(p,cx,sx,cy,sy){
+  const Z=zoom*zoomBase;
+  const u=p.u;
+  const y1=u.y*cx-u.z*sx, z1=u.y*sx+u.z*cx;
+  const x2=u.x*cy+z1*sy, z2=-u.x*sy+z1*cy;
+  const d=clamp(z2,0,1);
+  /* 相对巨幕四沿的归一化位置，用于透视缩放与边缘渐隐 */
+  const rnx=Math.min(1,Math.abs(x2)/Math.sin(THMAX*RAD));
+  const rny=Math.min(1,Math.abs(y1)/(.78*Math.sin(PHMAX*RAD)));
+  const edge=Math.max(rnx,rny);
+  const fEdge=(1-smoothstep(.74,1,rnx))*(1-smoothstep(.76,1,rny));
+  const persp=1-.50*Math.pow(edge,1.45);
+  const baseOp=z2<0?(.22+.28*d):(.60+.40*d);
+  return {
+    x:x2*sphereR*Z,
+    y:y1*sphereR*Z,
+    scale:persp*(.96+.04*d)*Z,
+    op:clamp(baseOp*fEdge,0,1),
+    z:Math.round(z2*200)+220
+  };
+}
+function layoutSphere(){
+  const rect=sphereStage.getBoundingClientRect();
+  const w=rect.width||1000,h=rect.height||640;
+  sphereR=clamp(Math.min(w*.50/Math.sin(THMAX*RAD),h*.455/(.78*Math.sin(PHMAX*RAD))),190,760);
+  /* 基准放大：一进入就让图片墙撑满屏幕，四沿图片出画属于弧形幕布的自然渐隐 */
+  const vw=window.innerWidth||w,vh=window.innerHeight||h;
+  const domeW=2*sphereR*Math.sin(THMAX*RAD),domeH=2*sphereR*.78*Math.sin(PHMAX*RAD);
+  zoomBase=clamp(Math.min(vw*1.10/Math.max(1,domeW),vh*.95/Math.max(1,domeH)),1,1.6);
+  const dth=(2*THMAX/(SPHERE_COLS-1))*RAD,dph=(2*PHMAX/(SPHERE_ROWS-1))*RAD*.78;
+  tileSize=clamp(sphereR*Math.min(dth,dph)*.80,22,86);
+  /* 窄屏铺满后单片仍偏小，再补一档，让每张面食图看得清 */
+  if(tileSize*zoomBase<28)zoomBase=Math.min(1.7,Math.max(zoomBase,28/tileSize));
+  sphere.style.setProperty('--tile-size',tileSize+'px');
+  if(sphereState==='formed')buildTextTargets();
+}
+function pickEven(pts,n,bw,bh){
+  const target=Math.sqrt(Math.max(1,bw)*Math.max(1,bh)/Math.max(1,n));
+  let best=[];
+  for(let attempt=0;attempt<5;attempt++){
+    const md=target*(.66-attempt*.11),md2=md*md;
+    const grid=new Map(),out=[];
+    for(let i=0;i<pts.length;i++){
+      const pt=pts[i];
+      const gx=Math.floor(pt[0]/md),gy=Math.floor(pt[1]/md);
+      let ok=true;
+      for(let dx=-1;dx<=1&&ok;dx++)for(let dy=-1;dy<=1&&ok;dy++){
+        const arr=grid.get((gx+dx)+','+(gy+dy));
+        if(arr)for(let q=0;q<arr.length;q++){
+          const ddx=arr[q][0]-pt[0],ddy=arr[q][1]-pt[1];
+          if(ddx*ddx+ddy*ddy<md2){ok=false;break;}
+        }
+      }
+      if(ok){
+        const key=gx+','+gy;
+        if(!grid.has(key))grid.set(key,[]);
+        grid.get(key).push(pt);
+        out.push(pt);
+        if(out.length>=n)return out;
+      }
+    }
+    if(out.length>best.length)best=out;
+    if(best.length>=n*0.92)break;
+  }
+  return best;
+}
+function buildTextTargets(){
+  const cw=1200,chh=620;
+  const canvas=document.createElement('canvas');
+  canvas.width=cw;canvas.height=chh;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.clearRect(0,0,cw,chh);
+  ctx.fillStyle='#fff';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='400 400px "Ma Shan Zheng","Zhi Mang Xing","Noto Serif SC","Songti SC",serif';
+  ctx.fillText('碳水',cw/2,chh/2);
+  const data=ctx.getImageData(0,0,cw,chh).data;
+  const pts=[];
+  let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  const step=9;
+  for(let y=0;y<chh;y+=step){
+    for(let x=0;x<cw;x+=step){
+      if(data[(y*cw+x)*4+3]>110){
+        pts.push([x,y]);
+        if(x<minx)minx=x;if(x>maxx)maxx=x;
+        if(y<miny)miny=y;if(y>maxy)maxy=y;
+      }
+    }
+  }
+  if(!pts.length)return;
+  const cx0=(minx+maxx)/2,cy0=(miny+maxy)/2;
+  const bw=Math.max(1,maxx-minx),bh=Math.max(1,maxy-miny);
+  const w=sphereStage.clientWidth||1000,h=sphereStage.clientHeight||640;
+  const n=particles.length;
+  const fit=Math.min(w*.70/bw,h*.54/bh);
+  const inkPx=pts.length*step*step;
+  const dpx=Math.sqrt(inkPx*fit*fit/n)*.94;
+  const tpx=clamp(dpx*1.58,14,40);
+  const d=dpx/fit;
+  const pool=pts.slice();
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(sphereRand()*(i+1));const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}
+  const out=[];const cell=d,grid=new Map();
+  for(let i=0;i<pool.length;i++){
+    if(out.length>=n)break;
+    const pt=pool[i];
+    const gx=Math.floor(pt[0]/cell),gy=Math.floor(pt[1]/cell);
+    let ok=true;
+    for(let dx=-1;dx<=1&&ok;dx++)for(let dy=-1;dy<=1&&ok;dy++){
+      const arr=grid.get((gx+dx)+','+(gy+dy));
+      if(arr)for(let q=0;q<arr.length;q++){
+        const ddx=arr[q][0]-pt[0],ddy=arr[q][1]-pt[1];
+        if(ddx*ddx+ddy*ddy<d*d){ok=false;break;}
+      }
+    }
+    if(ok){
+      const key=gx+','+gy;
+      if(!grid.has(key))grid.set(key,[]);
+      grid.get(key).push(pt);
+      out.push(pt);
+    }
+  }
+  while(out.length<n){
+    const b=pts[Math.floor(sphereRand()*pts.length)];
+    out.push([b[0]+(sphereRand()-.5)*d*.8,b[1]+(sphereRand()-.5)*d*.8]);
+  }
+  particles.forEach((p,i)=>{
+    const pt=out[i];
+    p.text.x=(pt[0]-cx0)*fit;
+    p.text.y=(pt[1]-cy0)*fit;
+    p.text.scale=(tpx*(.94+sphereRand()*.12))/tileSize;
+    p.text.op=1;
+    p.text.z=280+(i%9);
+  });
+  textReady=true;
+}
+function sphereFrame(ts){
+  if(!lastSphereTs)lastSphereTs=ts;
+  const dt=Math.min(.05,(ts-lastSphereTs)/1000);lastSphereTs=ts;
+  elapsed+=dt;
+  if(sphereState==='sphere'||sphereState==='idle'){
+    const ex=tiltX-3+2.6*Math.sin(elapsed*.26),ey=tiltY+7.5*Math.sin(elapsed*.2);
+    const cx=Math.cos(ex*RAD),sx=Math.sin(ex*RAD),cy=Math.cos(ey*RAD),sy=Math.sin(ey*RAD);
+    projCX=cx;projSX=sx;projCY=cy;projSY=sy;
+    for(let i=0;i<particles.length;i++)applyState(particles[i],projectDome(particles[i],cx,sx,cy,sy));
+  } else if(anim){
+    const t=Math.min(1,(ts-anim.start)/anim.duration);
+    const SPLIT=.46;
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      const te=clamp((t-p.delay)/(1-p.delay),0,1);
+      let st;
+      if(te<SPLIT){
+        st=lerpState(p.sphere,p.scatter,easeInOutSine(te/SPLIT));
+      }else{
+        st=lerpState(p.scatter,p.text,easeInOutCubic((te-SPLIT)/(1-SPLIT)));
+      }
+      applyState(p,st);
+    }
+    if(t>=1)finishFormation();
+  }
+  rafSphere=requestAnimationFrame(sphereFrame);
+}
+function finishFormation(){
+  sphereState='formed';anim=null;formed=true;
+  sphereStage.classList.remove('forming');
+  sphereStage.classList.add('formed');
+  particles.forEach(p=>applyState(p,p.text));
+  /* 成形后不再显示白色提示框，仅保留红色继续按钮 */
+  sphereHint.style.display='none';
+  next2.innerHTML='点击继续阅读 <span class="arr">▼</span>';
+  next2.disabled=false;
+  next2.classList.add('ready');
+  unlocked.carousel=true;
+}
+function formSphere(){
+  if(sphereState!=='sphere')return;
+  sphereState='forming';
+  sphereHint.style.display='none';
+  const cx=projCX,sx=projSX,cy=projCY,sy=projSY;
+  particles.forEach(p=>{
+    const sp=projectDome(p,cx,sx,cy,sy);
+    p.sphere={x:sp.x,y:sp.y,scale:sp.scale,op:sp.op,z:sp.z};
+    const sw=sphereStage.clientWidth/2-26,sh=sphereStage.clientHeight/2-26;
+    p.scatter={
+      x:clamp(sp.x*p.push+p.jx,-sw,sw),
+      y:clamp(sp.y*p.push+p.jy,-sh,sh),
+      scale:sp.scale*(1.02+p.jscale*.28),
+      op:Math.min(1,sp.op*.9+.28),
+      z:sp.z
+    };
+  });
+  const start=()=>{
+    if(!textReady)buildTextTargets();
+    lastSphereTs=0;
+    anim={start:performance.now(),duration:2100};
+  };
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start);else start();
+}
+function startWall(){
+  buildSphere();
+  if(!formed)sphereState='sphere';
+  requestAnimationFrame(()=>{
+    layoutSphere();
+    lastSphereTs=0;
+    if(!rafSphere)rafSphere=requestAnimationFrame(sphereFrame);
+  });
+}
+function stopWall(){
+  if(rafSphere){cancelAnimationFrame(rafSphere);rafSphere=0;}
+  if(sphereState==='forming'){anim=null;sphereState='sphere';}
+}
+sphereStage.addEventListener('pointerdown',e=>{
+  if(sphereState!=='sphere')return;
+  sphereStage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){dragStart={x:e.clientX,y:e.clientY,tiltX,tiltY};moved=false;}
+  if(pointers.size===2){
+    const pts=[...pointers.values()];
+    pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    pinchZoom=zoom;
+  }
+});
+sphereStage.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1&&dragStart){
+    const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;
+    if(Math.hypot(dx,dy)>6)moved=true;
+    if(moved){
+      sphereStage.classList.add('dragging');
+      tiltY=clamp(dragStart.tiltY+dx*.3,-17,17);
+      tiltX=clamp(dragStart.tiltX-dy*.2,-13,13);
+    }
+  }else if(pointers.size===2){
+    const pts=[...pointers.values()];
+    const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    if(pinchStart>0)zoom=clamp(pinchZoom*d/pinchStart,ZOOM_MIN,ZOOM_MAX);
+  }
+});
+function endSpherePointer(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.delete(e.pointerId);
+  if(pointers.size===0){
+    const wasMoved=moved;
+    sphereStage.classList.remove('dragging');
+    dragStart=null;pinchStart=0;
+    if(!wasMoved&&sphereState==='sphere')formSphere();
+  }
+}
+sphereStage.addEventListener('pointerup',endSpherePointer);
+sphereStage.addEventListener('pointercancel',endSpherePointer);
+sphereStage.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(sphereState!=='sphere')return;
+  zoom=clamp(zoom*Math.exp(-e.deltaY*.0012),ZOOM_MIN,ZOOM_MAX);
+},{passive:false});
+window.addEventListener('resize',()=>{
+  if(!particles.length||sphereState==='forming')return;
+  layoutSphere();
+  if(sphereState==='formed'){
+    particles.forEach(p=>applyState(p,p.text));
+  }
+});
+
+/* 转场：当前层放大淡出，下一阶段淡入；未解锁不可推进 */
+function elOf(name){return name==='news'?stageNews:name==='carousel'?stageCar:stageHero;}
+function goTo(next){
+  if(busy||current===next)return;
+  if(next==='carousel'&&!unlocked.news)return;
+  if(next==='hero'&&!unlocked.carousel)return;
+  busy=true;
+  if(current==='carousel')stopWall();
+  const curEl=elOf(current),nextEl=elOf(next);
+  curEl.classList.add('exit');
+  nextEl.classList.remove('hidden');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>nextEl.classList.add('enter')));
+  if(next==='carousel')startWall();
+  setTimeout(()=>{
+    curEl.classList.remove('exit');
+    curEl.classList.add('hidden');
+    current=next;busy=false;
+    if(next==='hero'){
+      stageHero.classList.add('static');
+      document.body.classList.remove('locked');
+    }
+  },820);
+}
+next1.addEventListener('click',()=>goTo('carousel'));
+function enterHeroFromCarousel(){
+  if(busy||current!=='carousel'||!formed)return;
+  busy=true;
+  stopWall();
+  next2.disabled=true;
+  stageCar.classList.add('zoom-away');
+  stageHero.classList.add('slow-enter');
+  stageHero.classList.remove('hidden');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>stageHero.classList.add('enter')));
+  setTimeout(()=>{
+    stageCar.classList.add('hidden');
+    stageCar.classList.remove('zoom-away');
+    stageHero.classList.remove('slow-enter');
+    current='hero';busy=false;
+    stageHero.classList.add('static');
+    document.body.classList.remove('locked');
+  },2600);
+}
+next2.addEventListener('click',enterHeroFromCarousel);
+
+/* 滚轮 / 触摸 / 键盘：阶段一可下拉推进；阶段二为自动滚动，仅拦截页面滚动，跳转靠按钮 */
+function tryAdvance(){
+  if(current==='news'&&unlocked.news)goTo('carousel');
+}
+window.addEventListener('wheel',e=>{
+  if(current==='hero')return;
+  e.preventDefault();
+  if(e.deltaY>0&&current==='news')tryAdvance();
+},{passive:false});
+window.addEventListener('touchmove',e=>{
+  if(current==='hero')return;
+  e.preventDefault();
+},{passive:false});
+window.addEventListener('keydown',e=>{
+  if(current==='hero')return;
+  if(e.key==='ArrowDown'||e.key===' '){
+    e.preventDefault();
+    if(current==='news')tryAdvance();
+  }
+});
+
+/* 初始：阶段一进入 */
+stageNews.classList.add('enter');
+
+/* ===== 逐行遮罩揭示：每个内容块随滚动露出时依次淡入 ===== */
+document.querySelectorAll('section').forEach(sec=>{
+  let k=0;
+  sec.querySelectorAll('.rv').forEach(el=>{
+    el.style.setProperty('--d',Math.min(k*0.08,0.42).toFixed(2)+'s');
+    k++;
+  });
+});
+function revealEl(el){
+  if(!el||el.classList.contains('in'))return;
+  el.classList.add('in');
+  /* 图表在遮罩下初始化后，进入视口时补一次尺寸校准 */
+  const chartEl=el.querySelector&&el.querySelector('#radiusChart');
+  if(chartEl&&window.echarts&&echarts.getInstanceByDom){
+    const inst=echarts.getInstanceByDom(chartEl);
+    if(inst)setTimeout(()=>inst.resize(),140);
+  }
+}
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){revealEl(e.target);rvIO.unobserve(e.target);}
+}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
+/* 滚动兜底：程序化跳转 / 快速掠过导致 IO 漏帧时，凡顶部已进入视口的块都揭示（含已滚过的） */
+let rvTick=false;
+function rvScan(){
+  rvTick=false;
+  const vh=window.innerHeight;
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<vh*0.92)revealEl(el);
+  });
+}
+window.addEventListener('scroll',()=>{if(!rvTick){rvTick=true;requestAnimationFrame(rvScan);}},{passive:true});
+window.addEventListener('resize',()=>{if(!rvTick){rvTick=true;requestAnimationFrame(rvScan);}},{passive:true});
+/* 初始兜底：页面加载后让已在视口内的块显现，不提前暴露下方内容 */
+window.addEventListener('load',()=>setTimeout(rvScan,1200));
+
+/* ===== 顶部导航：当前所在板块持续高亮，跨板块丝滑切换 ===== */
+(function(){
+  const links=[...document.querySelectorAll('nav a')];
+  const map={};
+  links.forEach(a=>{const id=a.getAttribute('href').slice(1);map[id]=a;});
+  const setActive=id=>{
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  };
+  setActive('hero');
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id);});
+  },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+  ['hero','sec-foods','sec-history','sec-protect'].forEach(id=>{
+    const el=document.getElementById(id);if(el)spy.observe(el);
+  });
+})();
+
+/* ===== 板块衔接处滚动吸附（仅向下、仅在衔接窄带、停止后迟滞对齐） ===== */
+(function(){
+  const snapIds=['sec-foods','sec-history','sec-protect'];
+  const secs=snapIds.map(id=>document.getElementById(id)).filter(Boolean);
+  const DELAY=180, DUR=680, COOLDOWN=900;
+  let timer=null,raf=null,animating=false,lastY=window.scrollY,dir=0,lastUser=0;
+  const navH=()=>{const n=document.querySelector('nav');return n?n.offsetHeight:0;};
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function cancel(){if(raf){cancelAnimationFrame(raf);raf=null;}animating=false;}
+  function animateTo(target){
+    const startY=window.scrollY,t0=performance.now();
+    animating=true;
+    const step=now=>{
+      const p=Math.min(1,(now-t0)/DUR);
+      window.scrollTo(0,startY+(target-startY)*ease(p));
+      if(p<1){raf=requestAnimationFrame(step);}
+      else{raf=null;animating=false;}
+    };
+    raf=requestAnimationFrame(step);
+  }
+  function trySnap(){
+    if(animating||document.body.classList.contains('locked'))return;
+    if(performance.now()-lastUser<COOLDOWN)return;
+    const vh=window.innerHeight,y=window.scrollY;
+    for(const sec of secs){
+      const target=sec.getBoundingClientRect().top+y-navH();
+      const diff=y-target;
+      /* 目标线上方 18vh 到越过 6vh 的窄带内，且有明显偏差时吸附对齐 */
+      if(diff>-vh*0.18&&diff<vh*0.06&&Math.abs(diff)>4){animateTo(target);return;}
+    }
+  }
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    if(y>lastY)dir=1;else if(y<lastY)dir=-1;
+    lastY=y;
+    if(animating)return;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{if(dir>0)trySnap();},DELAY);
+  },{passive:true});
+  /* 用户主动滚轮/触摸/按键时立即打断吸附，并进入冷却，避免刚取消又被吸回 */
+  ['wheel','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,()=>{
+    lastUser=performance.now();
+    if(animating)cancel();
+  },{passive:true}));
+})();
+
+/* ===== 背景音乐：打开自动播放，被拦截时首次交互后补播 ===== */
+const bgm=document.getElementById('bgm'),bgmBtn=document.getElementById('bgmBtn');
+bgm.volume=.45;
+const playBgm=()=>{bgm.play().then(()=>bgmBtn.classList.remove('muted')).catch(()=>{});};
+playBgm();
+['click','touchstart','keydown','scroll'].forEach(ev=>window.addEventListener(ev,playBgm,{passive:true}));
+bgmBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(bgm.paused){playBgm();bgmBtn.textContent='🎵';}
+  else{bgm.pause();bgmBtn.classList.add('muted');bgmBtn.textContent='🔇';}
+});
+
+/* 同步导航实际高度到 CSS 变量，供锚点偏移与快讯条定位使用（窄屏换行时自动更新） */
+(function(){
+  const nav=document.querySelector('nav');
+  if(!nav)return;
+  const sync=()=>{document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px');};
+  sync();
+  if('ResizeObserver' in window){new ResizeObserver(sync).observe(nav);}
+  window.addEventListener('resize',sync,{passive:true});
+  window.addEventListener('orientationchange',()=>setTimeout(sync,200));
+  window.addEventListener('load',sync);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
+  setTimeout(sync,300);setTimeout(sync,1200);
+})();
+</script>
+</body>
+</html>
